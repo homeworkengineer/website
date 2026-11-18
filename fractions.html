@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraction Quest – Multiplying &amp; Dividing Fractions | The Homework Engineer</title>
+<meta name="description" content="Free interactive 5th grade practice for multiplying and dividing fractions: word problems, mixed numbers, tape diagrams, area models and a test-day quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf4ff;--card:#fff;--ink:#3b0764;--soft:#6b4f86;--pri:#7c3aed;--pink:#ec4899;--teal:#0d9488;--good:#16a34a;--bad:#e11d48;--line:#ead7fb}
+*{box-sizing:border-box}
+body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px}
+header{background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;padding:18px 16px 14px;text-align:center}
+header h1{margin:0;font-size:1.6rem}
+header p{margin:4px 0 0;opacity:.95;font-size:1rem}
+.stars{display:inline-block;margin-top:8px;background:rgba(255,255,255,.22);padding:4px 14px;border-radius:99px;font-weight:600}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;position:sticky;top:0;background:var(--bg);z-index:5;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;border:2px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:.95rem;padding:7px 13px;border-radius:99px;cursor:pointer}
+nav button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+main{max-width:640px;margin:0 auto;padding:0 12px 40px}
+.card{background:var(--card);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 3px 0 var(--line)}
+.lesson h2{margin:0 0 6px;font-size:1.3rem}
+.lesson p{margin:6px 0;line-height:1.45;color:var(--soft)}
+.tip{background:#fef3c7;border-radius:12px;padding:9px 12px;margin-top:10px;font-size:.95rem;line-height:1.4}
+.tip b{color:#b45309}
+.q{font-size:1.35rem;line-height:1.7;text-align:center;margin:6px 0 12px}
+.q.word{font-size:1.1rem;text-align:left;line-height:1.6}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.05;font-size:.92em}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.fr span{padding:0 3px}
+.ans{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0}
+.ans input{width:64px;height:48px;font:inherit;font-size:1.3rem;text-align:center;border:2px solid var(--line);border-radius:12px;color:var(--ink)}
+.ans input:focus{outline:none;border-color:var(--pri)}
+.frin{display:flex;flex-direction:column;gap:4px;align-items:center}
+.frin hr{width:64px;border:0;border-top:3px solid var(--ink);margin:0}
+.lbl{font-size:.75rem;color:var(--soft);text-align:center}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:14px;padding:11px 20px;cursor:pointer;background:var(--pri);color:#fff;font-size:1rem}
+.btn.alt{background:#f3e8ff;color:var(--pri)}
+.btn.pink{background:var(--pink)}
+.btn.op{font-size:1.25rem;padding:12px 22px;background:#fff;color:var(--ink);border:2px solid var(--line)}
+.fb{margin-top:12px;border-radius:14px;padding:10px 14px;line-height:1.5;display:none}
+.fb.good{display:block;background:#dcfce7;color:#14532d}
+.fb.bad{display:block;background:#ffe4e6;color:#881337}
+.fb.info{display:block;background:#e0f2fe;color:#0c4a6e}
+.vis{display:flex;justify-content:center;margin:6px 0 10px}
+.tape{display:flex;width:100%;max-width:420px;height:46px;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.tape div{flex:1;border-right:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:600}
+.tape div:last-child{border-right:0}
+.tape .sh{background:#f9a8d4}
+.brace{text-align:center;color:var(--soft);font-size:.95rem}
+.bars{display:flex;flex-direction:column;gap:5px;width:100%;max-width:380px}
+.bar{display:flex;height:22px;border:2px solid var(--ink);border-radius:5px;overflow:hidden}
+.bar div{flex:1;border-right:1.5px solid var(--ink);background:#c4b5fd}
+.bar div:nth-child(even){background:#ddd6fe}
+.bar div:last-child{border-right:0}
+.prog{height:10px;background:#f3e8ff;border-radius:99px;overflow:hidden;margin-bottom:10px}
+.prog div{height:100%;background:linear-gradient(90deg,#a855f7,#ec4899);transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:.9rem;color:var(--soft);margin-bottom:6px}
+.big{font-size:3rem;text-align:center;margin:8px 0}
+.center{text-align:center}
+.pop{animation:pop .4s}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+#confetti span{position:absolute;top:-30px;font-size:24px;animation:fall 1.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.tile b{display:block;font-size:1.05rem}
+.tile small{color:var(--soft)}
+.tile .em{font-size:1.6rem}
+</style>
+</head>
+<body>
+<header>
+  <a href="/" style="color:#fff;opacity:.9;font-size:.9rem;text-decoration:none">← The Homework Engineer</a>
+  <h1>✨ Fraction Quest ✨</h1>
+  <p>5th Grade · Multiplying &amp; Dividing Fractions</p>
+  <div class="stars">⭐ <span id="starCount">0</span> stars</div>
+</header>
+<nav id="nav"></nav>
+<main id="main"><div class="card" style="text-align:center">Loading your quest… 🦄<br><small style="color:#6b4f86">Stuck here? Open this page in Safari or Chrome. Email and file previews can't run the interactive parts.</small></div></main>
+<div id="confetti"></div>
+<script>window.onerror=function(m){var el=document.getElementById('main');if(el)el.innerHTML='<div class="card">Oops, the quest hit an error: '+m+'</div>';};</script>
+
+<script>
+// ---------- helpers ----------
+const $ = s => document.querySelector(s);
+const ri = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+const pick = a => a[Math.floor(Math.random()*a.length)];
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1}
+const fr = (n,d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+function simp(n,d){const g=gcd(n,d);return [n/g,d/g]}
+function nice(n,d){
+  [n,d]=simp(n,d);
+  if(d===1) return `${n}`;
+  if(n>d){const w=Math.floor(n/d), r=n%d; return `${w}${fr(r,d)}`}
+  return fr(n,d);
+}
+const NAMES=['Ella','Mia','Jada','Ava','Lily','Zoe','Emma','Nora'];
+
+let stars=0;
+try{stars=parseInt(localStorage.getItem('fq_stars')||'0')||0}catch(e){}
+function addStar(){stars++;$('#starCount').textContent=stars;try{localStorage.setItem('fq_stars',stars)}catch(e){}}
+$('#starCount').textContent=stars;
+
+function confetti(){
+  const box=$('#confetti');
+  for(let i=0;i<22;i++){
+    const s=document.createElement('span');
+    s.textContent=pick(['⭐','💜','🎉','✨','💖','🌟']);
+    s.style.left=Math.random()*100+'vw';
+    s.style.animationDelay=Math.random()*0.5+'s';
+    box.appendChild(s);
+    setTimeout(()=>s.remove(),2300);
+  }
+}
+
+// ---------- visuals ----------
+function tapeVis(x,d){
+  let segs='';
+  for(let i=0;i<d;i++) segs+=`<div class="${i===0?'sh':''}">${i===0?x:''}</div>`;
+  return `<div style="width:100%"><div class="vis"><div class="tape">${segs}</div></div><div class="brace">⎵ whole = ? ⎵</div></div>`;
+}
+function barsVis(N,d){
+  let out='<div class="bars">';
+  for(let i=0;i<N;i++){out+='<div class="bar">'+'<div></div>'.repeat(d)+'</div>'}
+  return `<div class="vis">${out}</div></div>`;
+}
+function areaVis(a,b,c,d){
+  const S=200, cw=S/b, rh=S/d; let g='';
+  for(let i=0;i<b;i++)for(let j=0;j<d;j++){
+    const sh = i<a && j<c;
+    g+=`<rect x="${10+i*cw}" y="${10+j*rh}" width="${cw}" height="${rh}" fill="${sh?'#f472b6':'#fff'}" stroke="#a78bfa" stroke-width="1.5"/>`;
+  }
+  return `<div class="vis"><svg viewBox="0 0 260 250" width="260" style="max-width:100%">
+    ${g}
+    <rect x="10" y="10" width="${S}" height="${S}" fill="none" stroke="#3b0764" stroke-width="3"/>
+    <rect x="10" y="10" width="${a*cw}" height="${c*rh}" fill="none" stroke="#be185d" stroke-width="3.5"/>
+    <text x="${10+a*cw/2}" y="236" text-anchor="middle" font-size="16" fill="#be185d" font-family="Fredoka">${a}/${b}</text>
+    <text x="${S+22}" y="${10+c*rh/2+5}" font-size="16" fill="#be185d" font-family="Fredoka">${c}/${d}</text>
+  </svg></div><div class="brace">The big square is 1 whole (1 × 1).</div>`;
+}
+function tileVis(){
+  // 2ft x 2ft region split in thirds; shade 4x4 small squares (4/3 x 4/3)
+  const u=40; let g='';
+  for(let i=0;i<6;i++)for(let j=0;j<6;j++){
+    const sh=i<4&&j<4;
+    g+=`<rect x="${10+i*u}" y="${10+j*u}" width="${u}" height="${u}" fill="${sh?'#f9a8d4':'#fff'}" stroke="#c4b5fd" stroke-width="1.5"/>`;
+  }
+  return `<div class="vis"><svg viewBox="0 0 300 290" width="290" style="max-width:100%">${g}
+   <rect x="10" y="10" width="120" height="120" fill="none" stroke="#0d9488" stroke-width="4"/>
+   <rect x="10" y="10" width="160" height="160" fill="none" stroke="#be185d" stroke-width="3.5" stroke-dasharray="6 4"/>
+   <text x="90" y="272" text-anchor="middle" font-size="15" fill="#be185d" font-family="Fredoka">4/3 ft</text>
+   <text x="250" y="95" text-anchor="middle" font-size="15" fill="#be185d" font-family="Fredoka">4/3 ft</text>
+   <text x="70" y="75" text-anchor="middle" font-size="13" fill="#0d9488" font-family="Fredoka">1 sq ft</text>
+  </svg></div><div class="brace">Each tiny square is ${'1/3 × 1/3 = 1/9'} sq ft. Teal box = one 1-foot tile.</div>`;
+}
+
+// ---------- problem generators ----------
+const GEN = {
+  mult(){
+    const b=ri(2,10), d=ri(2,10);
+    const a=ri(1,Math.random()<.25?b*2:Math.max(1,b-1)), c=ri(1,Math.max(1,d-1));
+    return {prompt:`${fr(a,b)} × ${fr(c,d)} = ?`, ans:[a*c,b*d],
+      hint:`Multiply the tops (${a} × ${c}), then multiply the bottoms (${b} × ${d}).`,
+      explain:`Tops: ${a} × ${c} = ${a*c}. Bottoms: ${b} × ${d} = ${b*d}. So the answer is ${fr(a*c,b*d)}${gcd(a*c,b*d)>1||a*c>b*d?` = ${nice(a*c,b*d)}`:''}.`};
+  },
+  mixed(){
+    const W=ri(2,6), A=ri(1,8), c=pick([2,3,4,5,8,10]), b=ri(1,c-1);
+    const flip=Math.random()<.5;
+    return {prompt: flip?`${W} × ${A}${fr(b,c)} = ?`:`${A}${fr(b,c)} × ${W} = ?`, ans:[W*(A*c+b),c],
+      hint:`Break it apart! First ${W} × ${A}. Then ${W} × ${fr(b,c)}. Then add them.`,
+      explain:`${W} × ${A} = ${W*A}. &nbsp;${W} × ${fr(b,c)} = ${fr(W*b,c)} = ${nice(W*b,c)}. &nbsp;Add: ${W*A} + ${nice(W*b,c)} = <b>${nice(W*(A*c+b),c)}</b>.`};
+  },
+  divWhole(){
+    const N=Math.random()<.25?pick([10,20,30,40,50]):ri(2,9), d=ri(2,8);
+    return {prompt:`${N} ÷ ${fr(1,d)} = ?`, sub:`How many ${fr(1,d)} pieces fit inside ${N} whole${N>1?'s':''}?`,
+      visual: N<=4&&d<=8 ? barsVis(N,d) : '', ans:[N*d,1],
+      hint:`Every whole has ${d} pieces of size ${fr(1,d)}. So ${N} wholes have ${N} × ${d} pieces.`,
+      explain:`Each whole holds ${d} pieces, so ${N} × ${d} = <b>${N*d}</b>. Dividing by a small fraction makes the answer BIGGER!`,
+      trap:[[1,N*d],[N,d]], trapMsg:`Careful! Dividing by a fraction smaller than 1 gives a <b>bigger</b> number, not a smaller one.`};
+  },
+  divUnit(){
+    const d=Math.random()<.25?pick([10,20,30]):ri(2,10), N=ri(2,8);
+    return {prompt:`${fr(1,d)} ÷ ${N} = ?`, sub:`Cut ${fr(1,d)} into ${N} equal pieces. How big is each piece?`, ans:[1,d*N],
+      hint:`Cutting into ${N} pieces makes each piece smaller. Multiply the bottom: ${d} × ${N}.`,
+      explain:`${fr(1,d)} ÷ ${N} = ${fr(1,`${d} × ${N}`)} = <b>${fr(1,d*N)}</b>. Each piece is tiny!`,
+      trap:[[N*d,1],[N,d]], trapMsg:`Hmm, that's too big! Cutting something into pieces makes each piece <b>smaller</b>.`};
+  },
+  group(){
+    const d=ri(2,8), X=ri(2,12)*pick([1,1,2,5]);
+    const t=pick([
+      [`${X} students are absent. That is ${fr(1,d)} of the class. How many students are in the whole class?`,'students'],
+      [`${X} miles is ${fr(1,d)} of the way to Grandma's house. How many miles is the whole trip?`,'miles'],
+      [`There are ${X} books on the top shelf. That is ${fr(1,d)} of all the books. How many books in all?`,'books'],
+      [`${X} ounces is ${fr(1,d)} of a bag of popcorn. How many ounces are in the whole bag?`,'ounces'],
+      [`${X} meters is ${fr(1,d)} of the way around the track. How far is the whole track?`,'meters']]);
+    return {word:true, prompt:t[0], visual:tapeVis(X,d), ans:[X*d,1],
+      hint:`The tape has ${d} equal parts and each part is ${X}. So the whole is ${d} × ${X}.`,
+      explain:`${X} ÷ ${fr(1,d)} = ${X} × ${d} = <b>${X*d} ${t[1]}</b>.`,
+      trap:[[X,d],[1,X*d]], trapMsg:`The whole should be <b>bigger</b> than one part! Look at the tape: ${d} parts of ${X}.`};
+  },
+  word(){
+    const name=pick(NAMES), k=ri(0,3);
+    if(k===0){ const b=pick([3,4,5,6,8]), a=ri(1,b-1), d=pick([2,3,4,5]), c=ri(1,d-1);
+      return {word:true, op:'×', prompt:`${name} brings ${fr(a,b)} of a liter of water to practice. She drinks ${fr(c,d)} <u>of</u> the water. How much water did she drink?`, ans:[a*c,b*d],
+        opWrong:`Look for the word "<b>of</b>." ${fr(c,d)} OF the water means ${fr(c,d)} × ${fr(a,b)}.`,
+        hint:`${fr(a,b)} × ${fr(c,d)}: multiply tops, multiply bottoms.`,
+        explain:`${fr(a,b)} × ${fr(c,d)} = ${fr(a*c,b*d)}${gcd(a*c,b*d)>1?` = ${nice(a*c,b*d)}`:''} liter.`};}
+    if(k===1){ const b=pick([2,3,4,5]), n=ri(2,5), food=pick(['grapefruit','apple','brownie','pizza slice']);
+      return {word:true, op:'÷', prompt:`A ${food} weighs ${fr(1,b)} pound. ${name} cuts it into ${n} equal pieces. How many pounds does each piece weigh?`, ans:[1,b*n],
+        opWrong:`"Cuts into equal pieces" means we're <b>sharing/splitting</b> — that's dividing.`,
+        hint:`${fr(1,b)} ÷ ${n}: multiply the bottom by ${n}.`,
+        explain:`${fr(1,b)} ÷ ${n} = <b>${fr(1,b*n)}</b> pound each.`};}
+    if(k===2){ const N=ri(3,12), d=pick([2,3,4]);
+      return {word:true, op:'÷', prompt:`A baker has ${N} pounds of chocolate. Each batch of cookies needs ${fr(1,d)} pound. How many batches can she make?`, ans:[N*d,1],
+        opWrong:`We want to know how many ${fr(1,d)}-pound pieces <b>fit</b> in ${N} pounds. That's dividing.`,
+        hint:`${N} ÷ ${fr(1,d)}: each pound makes ${d} batches.`,
+        explain:`${N} ÷ ${fr(1,d)} = ${N} × ${d} = <b>${N*d} batches</b>.`};}
+    const b=pick([2,3,4]), a=ri(1,b-1)+ (Math.random()<.3?b:0), n=ri(2,6);
+    return {word:true, op:'×', prompt:`A smoothie recipe needs ${fr(a,b)} cup of strawberries. ${name} makes ${n} smoothies. How many cups of strawberries does she need?`, ans:[n*a,b],
+      opWrong:`She needs ${fr(a,b)} cup <b>${n} times</b>. Repeated groups = multiply.`,
+      hint:`${n} × ${fr(a,b)} = ${fr(`${n} × ${a}`,b)}.`,
+      explain:`${n} × ${fr(a,b)} = ${fr(n*a,b)}${n*a>=b||gcd(n*a,b)>1?` = ${nice(n*a,b)}`:''} cups.`};
+  },
+  area(){
+    let b=ri(2,6), d=ri(2,6), a=ri(1,b), c=ri(1,d);
+    if(a===b&&c===d){a=Math.max(1,b-1)}
+    return {prompt:`The pink rectangle is ${fr(a,b)} wide and ${fr(c,d)} tall. What is its area?`, visual:areaVis(a,b,c,d), ans:[a*c,b*d],
+      hint:`Count the shaded squares (${a} × ${c}). Count ALL the squares in the whole (${b} × ${d}). Shaded over total!`,
+      explain:`${fr(a,b)} × ${fr(c,d)} = ${fr(a*c,b*d)} square units${gcd(a*c,b*d)>1?` = ${nice(a*c,b*d)}`:''}. ${a*c} shaded out of ${b*d} total.`};
+  }
+};
+
+const TOPICS = [
+  {id:'word', em:'🕵️‍♀️', name:'× or ÷?', gen:'word',
+   lesson:`<h2>🕵️‍♀️ Word Problem Detective</h2>
+   <p><b>"of"</b> means <b>multiply</b> → ⅔ of ¾ liter = ⅔ × ¾</p>
+   <p><b>"cut into equal pieces"</b> means <b>divide by a whole number</b> → ½ ÷ 2</p>
+   <p><b>"how many ___ fit / how many batches"</b> means <b>divide by the fraction</b> → 9 ÷ ½</p>
+   <div class="tip"><b>Watch out!</b> A common slip: getting the right answer but writing ÷ when you actually multiplied. Write the sign you really use! "OF" → ×.</div>`},
+  {id:'mult', em:'✖️', name:'Multiply', gen:'mult',
+   lesson:`<h2>✖️ Multiplying Fractions</h2>
+   <p>Top × top. Bottom × bottom. That's it!</p>
+   <p>${fr(2,5)} × ${fr(7,3)} = ${fr('2×7','5×3')} = ${fr(14,15)}</p>
+   <div class="tip"><b>Bonus move:</b> Simplify at the end. ${fr(12,96)} → both divide by 12 → ${fr(1,8)}. Teachers love that!</div>`},
+  {id:'mixed', em:'🧩', name:'Mixed Numbers', gen:'mixed',
+   lesson:`<h2>🧩 Whole × Mixed Number</h2>
+   <p>Break it apart into the whole part and the fraction part:</p>
+   <p>4 × 6${fr(3,5)} → 4 × 6 = 24, &nbsp;4 × ${fr(3,5)} = ${fr(12,5)} = 2${fr(2,5)} → <b>26${fr(2,5)}</b></p>
+   <div class="tip"><b>Don't forget:</b> if the fraction part is bigger than 1 (like ${fr(12,5)}), turn it into a whole + fraction and add it on.</div>`},
+  {id:'divWhole', em:'🍕', name:'Whole ÷ Fraction', gen:'divWhole',
+   lesson:`<h2>🍕 Whole ÷ Fraction</h2>
+   <p>6 ÷ ${fr(1,4)} asks: <b>how many quarters fit in 6?</b> Each whole has 4 quarters, so 6 × 4 = <b>24</b>.</p>
+   <div class="tip"><b>Big idea:</b> dividing by a fraction smaller than 1 makes the answer <b>BIGGER</b>.</div>`},
+  {id:'divUnit', em:'✂️', name:'Fraction ÷ Whole', gen:'divUnit',
+   lesson:`<h2>✂️ Fraction ÷ Whole Number</h2>
+   <p>${fr(1,4)} ÷ 6 asks: <b>cut ¼ into 6 pieces — how big is each?</b> Multiply the bottom: 4 × 6 → <b>${fr(1,24)}</b>.</p>
+   <div class="tip"><b>Pattern:</b> 6 ÷ ${fr(1,40)} = 240 but ${fr(1,40)} ÷ 6 = ${fr(1,240)}. Same numbers, opposite answers! Ask: should it get bigger or smaller?</div>`},
+  {id:'group', em:'📏', name:'Find the Whole', gen:'group',
+   lesson:`<h2>📏 How Much in the Whole Group?</h2>
+   <p>If 6 ounces is ${fr(1,4)} of the bag, draw a tape with 4 equal boxes. Each box is 6.</p>
+   <p>Whole bag = 4 × 6 = <b>24</b>. &nbsp;Equation: 6 ÷ ${fr(1,4)} = 24</p>
+   <div class="tip"><b>Remember:</b> many worksheets also ask you to <b>draw the diagram</b>. Draw the tape with the right number of boxes and label one part!</div>`},
+  {id:'area', em:'🟪', name:'Area Models', gen:'area',
+   lesson:`<h2>🟪 Area Models</h2>
+   <p>Area = width × length. With fractions, the whole square is 1, and each tiny box is a piece of it.</p>
+   <p>A ${fr(1,4)} by ${fr(1,3)} box = ${fr(1,12)} square unit. Count shaded boxes over total boxes!</p>`},
+  {id:'boss', em:'👑', name:'Boss Level', lesson:`<h2>👑 Boss Level: The Kitchen Tiles</h2>
+   <p>The Campbells pick a tile that is ${fr(4,3)} ft by ${fr(4,3)} ft. Let's beat this one step by step!</p>
+   <div class="tip"><b>Secret weapon:</b> ${fr(4,3)} is more than 1 whole. Draw it on a grid where each foot is cut into thirds.</div>`},
+  {id:'quiz', em:'🏆', name:'Test Day Quiz'}
+];
+
+// ---------- state ----------
+let cur=null, prob=null, tries=0, stage='', quiz=null, boss=null;
+
+function buildNav(){
+  const nav=$('#nav');
+  nav.innerHTML=`<button data-id="home">🏠 Home</button>`+TOPICS.map(t=>`<button data-id="${t.id}">${t.em} ${t.name}</button>`).join('');
+  nav.onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.id)};
+}
+function setNav(id){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.id===id))}
+
+function go(id){
+  setNav(id); cur=id; window.scrollTo(0,0);
+  if(id==='home') return home();
+  if(id==='quiz') return startQuiz();
+  if(id==='boss') return startBoss();
+  const t=TOPICS.find(x=>x.id===id);
+  $('#main').innerHTML=`<div class="card lesson">${t.lesson}</div><div class="card" id="pcard"></div>`;
+  newProb(GEN[t.gen]());
+}
+
+function home(){
+  $('#main').innerHTML=`<div class="card center"><div class="big">🦄</div>
+  <p style="margin:0;line-height:1.5">Hi there! Pick a skill to practice, or jump to the <b>Test Day Quiz</b> when you feel ready. Every right answer earns a ⭐!</p></div>
+  <div class="home-grid">${TOPICS.map(t=>`<button class="tile" data-id="${t.id}"><span class="em">${t.em}</span><b>${t.name}</b></button>`).join('')}</div>`;
+  $('#main').querySelector('.home-grid').onclick=e=>{const b=e.target.closest('.tile');if(b)go(b.dataset.id)};
+}
+
+// ---------- problem card ----------
+function newProb(p, target){
+  prob=p; tries=0; stage=p.op?'op':'ans';
+  renderProb(target||$('#pcard'));
+}
+function renderProb(el){
+  const p=prob;
+  let html='';
+  if(quiz) html+=`<div class="meta"><span>Question ${quiz.i+1} of ${quiz.n}</span><span>✅ ${quiz.score}</span></div><div class="prog"><div style="width:${quiz.i/quiz.n*100}%"></div></div>`;
+  if(boss) html+=`<div class="meta"><span>Boss step ${boss.i+1} of ${boss.steps.length}</span><span>👑</span></div>`;
+  html+=`<div class="q ${p.word?'word':''}">${p.prompt}</div>`;
+  if(p.sub) html+=`<div class="brace" style="margin-top:-6px;margin-bottom:8px">${p.sub}</div>`;
+  if(p.visual) html+=p.visual;
+  if(p.choices){
+    html+=`<div class="btns" id="choices">${p.choices.map((c,i)=>`<button class="btn op" data-i="${i}">${c}</button>`).join('')}</div>`;
+  } else if(stage==='op'){
+    html+=`<p class="center" style="margin:6px 0">Step 1: Which operation?</p><div class="btns" id="ops"><button class="btn op" data-op="×">× Multiply</button><button class="btn op" data-op="÷">÷ Divide</button></div>`;
+  } else {
+    if(p.op) html+=`<p class="center" style="margin:6px 0">Step 2: Solve it! (you picked <b>${p.op}</b> ✔️)</p>`;
+    html+=`<div class="ans">
+      <div><input id="w" inputmode="numeric" autocomplete="off"><div class="lbl">whole</div></div>
+      <div class="frin"><input id="n" inputmode="numeric" autocomplete="off"><hr><input id="d" inputmode="numeric" autocomplete="off"><div class="lbl">fraction</div></div>
+    </div>
+    <div class="brace" style="font-size:.8rem">Whole-number answer? Just use the "whole" box.</div>
+    <div class="btns"><button class="btn" id="check">Check ✔️</button><button class="btn alt" id="hint">💡 Hint</button></div>`;
+  }
+  html+=`<div class="fb" id="fb"></div><div class="btns" id="next" style="display:none;margin-top:12px"></div>`;
+  el.innerHTML=html;
+  if(p.choices) el.querySelector('#choices').onclick=e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.i)};
+  else if(stage==='op') el.querySelector('#ops').onclick=e=>{const b=e.target.closest('button');if(b)chooseOp(b.dataset.op)};
+  else {
+    el.querySelector('#check').onclick=check;
+    el.querySelector('#hint').onclick=()=>fb('info','💡 '+p.hint);
+    el.querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')check()}));
+  }
+}
+function fb(cls,msg){const f=$('#fb');f.className='fb '+cls;f.innerHTML=msg;f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop')}
+
+function chooseOp(op){
+  if(op===prob.op){ stage='ans'; renderProb($('#pcard')); fb('good','🎯 Yes! Good detective work.'); }
+  else { tries++; fb('bad','🤔 Not this time. '+prob.opWrong); }
+}
+function choose(i){
+  const p=prob;
+  if(i===p.correct){ if(tries===0) award(); fb('good','🎉 '+p.explain); showNext(); }
+  else { tries++; fb('bad','🤔 Think again! '+p.hint); }
+}
+
+function check(){
+  const v=id=>{const s=$('#'+id).value.trim();return s===''?null:parseInt(s,10)};
+  let w=v('w'), n=v('n'), d=v('d');
+  if(w===null&&n===null&&d===null) return fb('info','Type your answer in the boxes first 🙂');
+  if((n!==null)!==(d!==null)) return fb('info','A fraction needs a top <b>and</b> a bottom number.');
+  if(d===0) return fb('info','The bottom number can\'t be 0!');
+  if([w,n,d].some(x=>x!==null&&isNaN(x))) return fb('info','Numbers only, please!');
+  w=w||0; if(n===null){n=0;d=1}
+  const un=w*d+n, ud=d, [an,ad]=prob.ans;
+  if(un*ad===an*ud){
+    const firstTry = tries===0 && (!prob.op || stage==='ans');
+    if(tries===0) award();
+    let msg='🎉 '+pick(['Awesome!','You got it!','Nailed it!','Super!','Way to go!'])+' '+prob.explain;
+    if(n>0 && (gcd(n,d)>1 || n>=d)) msg+=`<br>⭐ <b>Bonus:</b> it simplifies to ${nice(un,ud)}.`;
+    fb('good',msg); showNext();
+  } else {
+    tries++;
+    let trapHit = prob.trap && prob.trap.some(([tn,td])=>un*td===tn*ud);
+    if(tries===1) fb('bad', trapHit? '🤔 '+prob.trapMsg : '🤔 Not quite — try again! 💡 '+prob.hint);
+    else { fb('bad','Here\'s how it works: '+prob.explain+'<br>Try the next one — you\'ve got this! 💪'); showNext(); }
+  }
+}
+function award(){ addStar(); if(quiz) quiz.score++; }
+
+function showNext(){
+  const nx=$('#next'); nx.style.display='flex';
+  if(quiz){ nx.innerHTML=`<button class="btn pink">${quiz.i+1<quiz.n?'Next question ➡️':'See my score 🏆'}</button>`; nx.firstChild.onclick=nextQuiz; }
+  else if(boss){ nx.innerHTML=`<button class="btn pink">${boss.i+1<boss.steps.length?'Next step ➡️':'Finish 👑'}</button>`; nx.firstChild.onclick=nextBoss; }
+  else { const t=TOPICS.find(x=>x.id===cur); nx.innerHTML=`<button class="btn pink">Another one ➡️</button>`; nx.firstChild.onclick=()=>newProb(GEN[t.gen]()); }
+  if(prob && !prob.choices){ const c=$('#check'); if(c) c.disabled=true; }
+}
+
+// ---------- quiz ----------
+function startQuiz(){
+  const order=['word','mult','mixed','divWhole','divUnit','group','area','word','mixed','divWhole'].sort(()=>Math.random()-.5);
+  quiz={i:0,n:order.length,score:0,order};
+  $('#main').innerHTML=`<div class="card lesson"><h2>🏆 Test Day Quiz</h2><p>10 mixed questions, just like the real test. A ⭐ for every one you get on the first try. Take your time and check your sign (× or ÷)!</p></div><div class="card" id="pcard"></div>`;
+  newProb(GEN[quiz.order[0]]());
+}
+function nextQuiz(){
+  quiz.i++;
+  if(quiz.i<quiz.n){ newProb(GEN[quiz.order[quiz.i]]()); $('#pcard').scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  const s=quiz.score, n=quiz.n; quiz=null;
+  if(s>=8) confetti();
+  $('#pcard').innerHTML=`<div class="center"><div class="big">${s>=9?'🏆':s>=7?'🌟':'💪'}</div>
+    <h2 style="margin:0">${s} out of ${n} on the first try!</h2>
+    <p style="color:var(--soft)">${s>=9?'You are SO ready for this test!':s>=7?'Great job! A little more practice on the tricky ones and you\'re set.':'Good effort! Practice the skills that felt hard, then try again.'}</p>
+    <div class="btns"><button class="btn pink" id="again">Try another quiz</button><button class="btn alt" id="gohome">Home</button></div></div>`;
+  $('#again').onclick=startQuiz; $('#gohome').onclick=()=>go('home');
+}
+
+// ---------- boss ----------
+function startBoss(){
+  const t=TOPICS.find(x=>x.id==='boss');
+  boss={i:0,steps:[
+    {prompt:`Part 1: The tile is ${fr(4,3)} ft by ${fr(4,3)} ft. What is the area of one tile (in square feet)?`, visual:tileVis(), ans:[16,9],
+     hint:`Multiply ${fr(4,3)} × ${fr(4,3)}. Or count: how many pink tiny squares? Each one is ${fr(1,9)} sq ft.`,
+     explain:`${fr(4,3)} × ${fr(4,3)} = ${fr(16,9)} sq ft = 1${fr(7,9)} sq ft. That's 16 tiny pink squares, each ${fr(1,9)}.`},
+    {prompt:`Part 2: Jamie says one tile has the same area as ${fr(4,3)} one-foot by one-foot tiles. Do you agree?`, visual:tileVis(),
+     choices:[`Yes, ${fr(4,3)} sq ft`,`No, it's ${fr(16,9)} sq ft`], correct:1,
+     hint:`Look at the picture. Does the pink tile fill just 1 teal box plus one-third more? Count the tiny squares!`,
+     explain:`Disagree! ${fr(4,3)} sq ft would be only 12 tiny squares (${fr(12,9)}). The tile has 16 tiny squares = ${fr(16,9)} sq ft. You have to multiply BOTH sides: ${fr(4,3)} × ${fr(4,3)}.`},
+    {prompt:`Part 3: The kitchen floor is covered by 16 of these tiles. What is the area of the kitchen floor?`, ans:[256,9],
+     hint:`16 tiles × ${fr(16,9)} sq ft each. Multiply 16 × 16 for the top.`,
+     explain:`16 × ${fr(16,9)} = ${fr(256,9)} = <b>28${fr(4,9)} square feet</b>. (256 ÷ 9 = 28 remainder 4.)`}
+  ]};
+  $('#main').innerHTML=`<div class="card lesson">${t.lesson}</div><div class="card" id="pcard"></div>`;
+  newProb(boss.steps[0]);
+}
+function nextBoss(){
+  boss.i++;
+  if(boss.i<boss.steps.length) return newProb(boss.steps[boss.i]);
+  boss=null; confetti();
+  $('#pcard').innerHTML=`<div class="center"><div class="big">👑</div><h2 style="margin:0">Boss defeated!</h2>
+   <p style="color:var(--soft)">You can multiply fractions bigger than 1 AND explain your thinking. That's a tough one!</p>
+   <div class="btns"><button class="btn pink" id="again">Play again</button><button class="btn alt" id="gq">Take the quiz 🏆</button></div></div>`;
+  $('#again').onclick=startBoss; $('#gq').onclick=()=>go('quiz');
+}
+
+try{ buildNav(); go('home'); }
+catch(e){ document.getElementById('main').innerHTML='<div class="card">Oops, something went wrong loading the quest: '+e.message+'</div>'; }
+</script>
+</body>
+</html>
