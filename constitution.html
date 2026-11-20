@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constitution Quest – Branches, Bills &amp; the Constitution | The Homework Engineer</title>
+<meta name="description" content="Free interactive 8th grade civics study guide: the Constitutional Convention and its compromises, Articles 1–7, the three branches, checks and balances, how a bill becomes law, and a test-day quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#142030;--navy2:#1d2d44;--gold:#F6BD45;--cream:#fbf6ea;--ink:#1b2430;--muted:#5d6b7c;--good:#1f8a4c;--bad:#c0392b;--line:#e4dccb;--blue:#2f6fb5;--red:#b84a3a;--green:#2f8a5b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-text-size-adjust:100%}
+header{background:var(--navy);color:#fff;padding:16px 16px 0;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:900px;margin:0 auto}
+h1{font-family:Fraunces,Georgia,serif;font-size:1.35rem;margin:0;letter-spacing:.2px}
+h1 span{color:var(--gold)}
+.stars{background:var(--navy2);border:1px solid #33465f;border-radius:20px;padding:4px 12px;font-weight:700;white-space:nowrap}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0 10px;max-width:900px;margin:0 auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:transparent;color:#cfd8e3;border:1px solid #3a4d66;border-radius:18px;padding:7px 13px;font:600 .88rem Inter,sans-serif;cursor:pointer}
+nav button.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+main{max-width:900px;margin:0 auto;padding:16px 14px 60px}
+section{display:none}section.on{display:block}
+h2{font-family:Fraunces,Georgia,serif;font-size:1.5rem;margin:6px 0 10px;color:var(--navy)}
+h3{margin:18px 0 8px;font-size:1.05rem;color:var(--navy)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.watch{background:#fff4dc;border-left:5px solid var(--gold);border-radius:10px;padding:12px 14px;margin:12px 0}
+.watch b:first-child{display:block;margin-bottom:4px}
+.watch ul{margin:4px 0 0 18px;padding:0}.watch li{margin:4px 0}
+.grid{display:grid;gap:10px}
+@media(min-width:640px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:2px 8px;border-radius:10px;color:#fff}
+.leg{background:var(--blue)}.exe{background:var(--red)}.jud{background:var(--green)}
+.branch{border-top:6px solid}.branch.l{border-color:var(--blue)}.branch.e{border-color:var(--red)}.branch.j{border-color:var(--green)}
+.branch ul{margin:6px 0 0 18px;padding:0}.branch li{margin:3px 0}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.4px}
+.art{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.art:last-child{border-bottom:0}
+.num{flex:0 0 46px;height:46px;border-radius:12px;background:var(--navy);color:var(--gold);font:800 1.1rem Fraunces,serif;display:flex;align-items:center;justify-content:center}
+.art .more{display:none;color:var(--muted);font-size:.92rem;margin-top:4px}
+.art.open .more{display:block}
+.mn{font-weight:700;color:var(--navy)}.mn u{color:#b8860b;text-decoration:none;font-size:1.15em}
+.flow{list-style:none;padding:0;margin:0;counter-reset:s}
+.flow li{position:relative;padding:10px 12px 10px 50px;background:#fff;border:1px solid var(--line);border-radius:12px;margin:0 0 18px}
+.flow li:before{counter-increment:s;content:counter(s);position:absolute;left:10px;top:9px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;display:flex;align-items:center;justify-content:center}
+.flow li:not(:last-child):after{content:"▼";position:absolute;left:50%;bottom:-17px;color:#c9b98f;font-size:.8rem}
+.fork{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:.88rem}
+.fork div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.prac{background:var(--navy);color:#fff;border-radius:16px;padding:16px;margin:18px 0}
+.prac h3{color:var(--gold);margin-top:0}
+.q{font-size:1.06rem;font-weight:600;margin:6px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:#fff;color:var(--ink);border:2px solid transparent;border-radius:12px;padding:11px 13px;font:500 .98rem Inter,sans-serif;cursor:pointer}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#4bd17f;background:#e6f8ee}
+.opt.wrong{border-color:#ff7b6b;background:#fdeceb;color:#8a2a20;text-decoration:line-through}
+.fb{margin-top:12px;padding:10px 12px;border-radius:10px;display:none;font-size:.95rem}
+.fb.show{display:block}
+.fb.hint{background:#2b3d56;color:#ffe7ad}
+.fb.ok{background:#173d2a;color:#c9f5da}
+.fb.ex{background:#3d2a17;color:#ffe0bf}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:10px;padding:10px 16px;font:700 .95rem Inter,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn.dark{background:var(--navy);color:#fff}
+.small{font-size:.85rem;color:var(--muted)}
+.prac .small{color:#a9b6c6}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:600 .92rem Inter,sans-serif;cursor:pointer;text-align:left;color:var(--ink)}
+.chip.done{background:#e6f8ee;border-color:#4bd17f;color:#1c5c37;cursor:default}
+.chip.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.placed{list-style:none;padding:0;margin:10px 0;counter-reset:p}
+.placed li{background:#e6f8ee;border:1px solid #9fdcb8;border-radius:10px;padding:8px 10px 8px 40px;margin:6px 0;position:relative}
+.placed li:before{counter-increment:p;content:counter(p);position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--good);color:#fff;font-size:.8rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+.meter{height:14px;background:#e8e2d3;border-radius:8px;overflow:hidden;position:relative;margin:4px 0 2px}
+.meter i{display:block;height:100%;background:var(--blue)}
+.meter b{position:absolute;top:-3px;width:3px;height:20px;background:var(--bad)}
+.score{font:800 2.4rem Fraunces,serif;color:var(--navy)}
+#loading{max-width:520px;margin:40px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
+#err{display:none;background:#fdeceb;color:#8a2a20;border:1px solid #f3b7af;border-radius:10px;padding:12px;margin:12px;font-family:monospace;font-size:.85rem;white-space:pre-wrap}
+.preamble{font-family:Fraunces,Georgia,serif;font-size:1.02rem;line-height:1.6;color:#2b2b2b}
+.preamble mark{background:#ffe9a8;padding:0 2px;border-radius:3px}
+.cer b{color:var(--navy)}
+</style>
+</head>
+<body>
+<div id="err"></div>
+<div id="loading"><b>Loading Constitution Quest…</b><p class="small">Stuck here? Open this link in Safari or Chrome (email and Files previews don't run the interactive parts).</p></div>
+
+<div id="app" style="display:none">
+<header>
+  <a href="/" style="display:block;max-width:900px;margin:0 auto 6px;color:#fff;opacity:.85;font-size:.85rem;text-decoration:none">← The Homework Engineer</a>
+  <div class="top"><h1>Constitution <span>Quest</span></h1><div class="stars">⭐ <span id="starCount">0</span></div></div>
+  <nav id="tabs"></nav>
+</header>
+<main>
+
+<!-- ROAD -->
+<section id="road">
+  <h2>The road to the Constitution</h2>
+  <div class="card">
+    <h3 style="margin-top:0">1. The problem: the Articles of Confederation</h3>
+    America's first plan of government (1781) made the national government <b>too weak</b> on purpose. Congress <b>couldn't collect taxes</b>, there was <b>no president</b> to enforce laws, and <b>no national courts</b>. After Shays' Rebellion (1786–87), leaders decided it had to be fixed.
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">2. The Philadelphia (Constitutional) Convention — 1787</h3>
+    <b>55 delegates</b> from <b>12 states</b> (Rhode Island refused to come) met in Philadelphia. George Washington ran the meeting; <b>James Madison</b> is called the "Father of the Constitution." They were sent to <i>revise</i> the Articles — instead they wrote a brand-new Constitution with <b>three branches</b>.
+  </div>
+  <h3>3. The big fight: how should states be represented?</h3>
+  <div class="grid g2">
+    <div class="card"><span class="tag leg">Virginia Plan</span><p style="margin:8px 0 0">By <b>James Madison</b>. Representation based on <b>population</b>. Big states loved it.</p></div>
+    <div class="card"><span class="tag exe">New Jersey Plan</span><p style="margin:8px 0 0">By William Paterson. <b>Every state equal</b> — one vote each. Small states loved it.</p></div>
+  </div>
+  <div class="card">
+    <span class="tag jud">The Great Compromise</span> <span class="small">(a.k.a. Connecticut Compromise — Roger Sherman)</span>
+    <p style="margin:8px 0">They used <b>both</b> ideas by making Congress <b>bicameral</b> (two houses):</p>
+    <svg viewBox="0 0 520 170" width="100%" role="img" aria-label="House by population, Senate equal">
+      <text x="10" y="18" font-weight="700" fill="#2f6fb5" font-size="14">HOUSE = by population (Virginia idea)</text>
+      <rect x="10" y="30" width="200" height="20" rx="4" fill="#2f6fb5"/><text x="218" y="45" font-size="12">Big state → many seats</text>
+      <rect x="10" y="56" width="40" height="20" rx="4" fill="#2f6fb5"/><text x="58" y="71" font-size="12">Small state → few seats</text>
+      <text x="10" y="108" font-weight="700" fill="#b84a3a" font-size="14">SENATE = equal, 2 per state (New Jersey idea)</text>
+      <rect x="10" y="120" width="60" height="20" rx="4" fill="#b84a3a"/><text x="78" y="135" font-size="12">Big state → 2</text>
+      <rect x="10" y="146" width="60" height="20" rx="4" fill="#b84a3a"/><text x="78" y="161" font-size="12">Small state → 2</text>
+    </svg>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">4. The issue of slavery — the 3/5 Compromise</h3>
+    Southern states wanted enslaved people <b>counted</b> (more people = more House seats). Northern states said no, since enslaved people had no rights or vote. Compromise: <b>3 of every 5 enslaved people</b> were counted for <b>both representation and taxes</b>. Delegates also agreed Congress couldn't ban the slave <i>trade</i> until 1808. (The 13th Amendment ended slavery in 1865.)
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">5. Ratification — 9 of 13 states had to approve</h3>
+    <div class="grid g2">
+      <div><b>Federalists</b> — <i>supported</i> the Constitution and a stronger national government. (Hamilton, Madison, Jay)</div>
+      <div><b>Anti-Federalists</b> — <i>opposed</i> it; feared the national government would have too much power and crush states and individual rights. They demanded a <b>Bill of Rights</b>. (Patrick Henry, George Mason)</div>
+    </div>
+    <p style="margin:10px 0 0"><b>The Federalist Papers:</b> <b>85 essays</b> by <b>Alexander Hamilton, James Madison, and John Jay</b> (signed "Publius"), written in newspapers to convince people — especially in New York — to ratify. New Hampshire became the 9th state in 1788; the Bill of Rights was added in 1791 to win over Anti-Federalists.</p>
+  </div>
+  <div class="watch"><b>⚠️ Watch out — common mistakes</b><ul>
+    <li>The Great Compromise has <b>two</b> halves: House by population <b>and</b> Senate equal, 2 per state. Lots of students write only the first half, but you need both — that's what makes it a compromise.</li>
+    <li>Delegates came from <b>12</b> states, not all 13. Rhode Island stayed home.</li>
+    <li>They were sent to <b>fix</b> the Articles and ended up <b>replacing</b> them.</li>
+    <li>Don't skip Ratification and the Federalist Papers. They show up on tests a lot.</li>
+  </ul></div>
+  <div class="card cer">
+    <h3 style="margin-top:0">✍️ Your CER: "What compromises helped shape the Constitution?"</h3>
+    <p class="small" style="margin-top:0">Fill this in yourself — these are just the starters.</p>
+    <p><b>Claim:</b> "Compromises such as ___ and ___ helped shape the Constitution by…"</p>
+    <p><b>Evidence:</b> "For example, the Great Compromise… The 3/5 Compromise…"</p>
+    <p><b>Reasoning:</b> "This matters because without these compromises, the big/small and Northern/Southern states…"</p>
+  </div>
+  <div class="prac" id="p-road"></div>
+</section>
+
+<!-- MAP -->
+<section id="map">
+  <h2>The Constitution map</h2>
+  <p>The Constitution has 3 parts: the <b>Preamble</b>, <b>7 Articles</b>, and <b>27 Amendments</b>.</p>
+  <div class="card">
+    <h3 style="margin-top:0">The Preamble — the introduction (the "why")</h3>
+    <p class="preamble"><mark>We the People</mark> of the United States, in Order to form a more perfect <mark>Union</mark>, establish <mark>Justice</mark>, insure domestic <mark>Tranquility</mark>, provide for the common <mark>defence</mark>, promote the general <mark>Welfare</mark>, and secure the <mark>Blessings of Liberty</mark> to ourselves and our Posterity, do ordain and establish this Constitution for the United States of America.</p>
+    <p class="small">"We the People" = the power comes from the people. The highlighted words are the 6 goals.</p>
+  </div>
+  <div class="card">
+    <p class="mn">Memory trick for Articles 1–7:<br><u>L</u>arge <u>E</u>lephants <u>J</u>ump, <u>S</u>tates <u>A</u>mend, <u>S</u>upreme <u>R</u>ules<br><span class="small">Legislative · Executive · Judicial · States · Amendments · Supremacy · Ratification</span></p>
+    <p class="small">Tap an article to open it.</p>
+    <div id="arts"></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Amendments to know</h3>
+    <table><tr><th>#</th><th>What it does</th></tr>
+      <tr><td>1–10</td><td><b>Bill of Rights</b> (added 1791)</td></tr>
+      <tr><td>1st</td><td>Freedom of speech, religion, press, assembly, petition</td></tr>
+      <tr><td>4th</td><td>Protects against <b>illegal searches</b> and seizures</td></tr>
+      <tr><td>8th</td><td>No <b>cruel and unusual punishment</b></td></tr>
+      <tr><td>10th</td><td>Powers not given to the national government belong to the <b>states or the people</b></td></tr>
+      <tr><td>13th</td><td><b>Ended slavery</b> (1865)</td></tr>
+      <tr><td>19th</td><td><b>Women's right to vote</b> (1920)</td></tr>
+      <tr><td>22nd</td><td>President limited to <b>two terms</b></td></tr>
+    </table>
+    <h3>How to amend (Article V)</h3>
+    <div class="fork" style="grid-template-columns:1fr 1fr"><div><b>Step 1 · Propose</b><br>2/3 of the House <i>and</i> 2/3 of the Senate</div><div><b>Step 2 · Ratify</b><br>3/4 of the states (38 of 50)</div></div>
+  </div>
+  <div class="watch"><b>⚠️ Watch out — common mistakes</b><ul>
+    <li>Proposing an amendment doesn't take <b>all</b> of Congress. It takes <b>2/3</b> of both houses, and then <b>3/4</b> of the states have to ratify it.</li>
+    <li>Students often mix up the 4th and 8th. Lock it in: <b>4th = searches</b> (the 4 walls of your house), <b>8th = cruel & unusual punishment</b>.</li>
+    <li>The Bill of Rights is the first 10 <b>Amendments</b>, not Articles.</li>
+  </ul></div>
+  <div class="prac" id="p-map"></div>
+</section>
+
+<!-- BRANCHES -->
+<section id="branches">
+  <h2>The three branches</h2>
+  <div class="grid g3">
+    <div class="card branch l"><span class="tag leg">Article I · Legislative</span>
+      <p style="margin:8px 0 4px"><b>MAKES the laws</b> — Congress</p>
+      <ul><li>Bicameral = <b>two houses</b></li>
+      <li><b>House:</b> 435 members, by population, 2-yr terms. Tax bills start here. Originally 1 rep per 30,000 people.</li>
+      <li><b>Senate:</b> 100 members, 2 per state, 6-yr terms</li>
+      <li>Total Congress: <b>535</b></li>
+      <li>Only Congress can <b>declare war</b>, print money, tax</li></ul></div>
+    <div class="card branch e"><span class="tag exe">Article II · Executive</span>
+      <p style="margin:8px 0 4px"><b>ENFORCES the laws</b> — the President</p>
+      <ul><li>President, Vice President, and the <b>Cabinet</b></li>
+      <li>Cabinet: <b>4</b> at first → <b>15</b> today (Defense, Homeland Security, Veterans Affairs, State, Treasury…)</li>
+      <li>4-yr term; max <b>two terms</b> (22nd Amendment)</li>
+      <li>Commander in chief, signs or <b>vetoes</b> bills, makes treaties, nominates judges</li>
+      <li>Works from the <b>White House</b> (originally the "President's House")</li></ul></div>
+    <div class="card branch j"><span class="tag jud">Article III · Judicial</span>
+      <p style="margin:8px 0 4px"><b>INTERPRETS the laws</b> — the courts</p>
+      <ul><li><b>Judiciary Act of 1789</b> created the court system</li>
+      <li>Supreme Court: <b>6</b> justices at first → <b>9</b> today</li>
+      <li>Justices: <b>nominated by the President</b>, <b>approved by the Senate</b>, serve for life</li>
+      <li>Biggest power: <b>judicial review</b> — can strike down laws as unconstitutional (<b>Marbury v. Madison, 1803</b>)</li></ul></div>
+  </div>
+  <div class="card"><b>House vs Senate in one line:</b> the <b>House</b> is more representative of the <b>people</b> (bigger population = more seats); the <b>Senate</b> is more fair to the <b>states</b> (everyone gets 2).</div>
+  <div class="watch"><b>⚠️ Watch out — common mistakes</b><ul>
+    <li>The House has <b>435</b> members (not 365!). Check: 435 + 100 = <b>535</b>.</li>
+    <li>"Bicameral" = two <b>houses</b> (chambers): House + Senate. Say "houses," not "sides."</li>
+    <li>Spelling for the test: <b>Judiciary</b> Act, <b>judicial review</b>, Marbury v. <b>Madison</b>.</li>
+  </ul></div>
+  <div class="prac" id="p-branches"></div>
+</section>
+
+<!-- CHECKS -->
+<section id="checks">
+  <h2>Federalism + checks and balances</h2>
+  <div class="grid g2">
+    <div class="card"><h3 style="margin-top:0">Federalism ↕ (up and down)</h3>Power is <b>divided</b> between the <b>national</b> government and the <b>state</b> governments.
+      <table style="margin-top:8px"><tr><th>National</th><th>Both</th><th>States</th></tr>
+      <tr><td>Declare war<br>Print money<br>Keep an army<br>Make treaties</td><td>Collect taxes<br>Make courts<br>Borrow money</td><td>Run schools & elections<br>Driver's licenses<br>Build local roads</td></tr></table>
+      <p class="small">10th Amendment: anything not given to the national government belongs to the states or the people.</p></div>
+    <div class="card"><h3 style="margin-top:0">Separation of powers ↔ (side to side)</h3>Power is <b>split</b> among the <b>3 branches</b> so each can <b>check</b> the others. A <b>check</b> = a way to limit someone's power. Goal: no branch gets <b>too powerful</b>.</div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Who checks whom</h3>
+    <table>
+      <tr><td><span class="tag exe">President</span> → <span class="tag leg">Congress</span></td><td><b>Veto</b> a bill</td></tr>
+      <tr><td><span class="tag leg">Congress</span> → <span class="tag exe">President</span></td><td><b>Override</b> a veto (2/3 of both houses) · <b>Impeach</b> and remove · Senate <b>approves</b> appointments and treaties · controls money</td></tr>
+      <tr><td><span class="tag exe">President</span> → <span class="tag jud">Courts</span></td><td><b>Nominates</b> judges</td></tr>
+      <tr><td><span class="tag leg">Senate</span> → <span class="tag jud">Courts</span></td><td><b>Approves</b> judges; Congress can impeach judges</td></tr>
+      <tr><td><span class="tag jud">Courts</span> → <span class="tag leg">Both</span></td><td><b>Judicial review</b>: declare laws or actions unconstitutional</td></tr>
+    </table>
+    <h3>Impeachment = 2 steps</h3>
+    <div class="fork" style="grid-template-columns:1fr 1fr"><div><b>House impeaches</b><br>(charges, majority vote)</div><div><b>Senate holds the trial</b><br>2/3 needed to remove</div></div>
+    <p class="small">3 presidents have been impeached (Andrew Johnson, Bill Clinton, Donald Trump — twice). None were removed by the Senate. Impeached ≠ removed.</p>
+  </div>
+  <div class="watch"><b>⚠️ Watch out — common mistakes</b><ul>
+    <li>Federalism is the <b>division</b> of power between the national and state governments. "Separation of powers" is a different idea — the <b>3 branches</b>. Federalism = <b>up and down</b>; separation of powers = <b>side to side</b>.</li>
+    <li>Taxes are a <b>shared</b> power: the states and the national government both collect them.</li>
+  </ul></div>
+  <div class="prac" id="p-checks"></div>
+</section>
+
+<!-- BILLS -->
+<section id="bills">
+  <h2>How a bill becomes a law</h2>
+  <ol class="flow">
+    <li><b>Introduced</b> by a member of Congress in the House <i>or</i> Senate (tax bills must start in the House). Anyone can suggest an idea, but only a member can introduce it.</li>
+    <li><b>Committee</b> studies it, holds hearings, makes changes, and votes. Most bills die here.</li>
+    <li><b>Floor vote</b> — the whole chamber debates and votes. Needs a <b>simple majority</b> (more than half).</li>
+    <li><b>Other chamber</b> repeats steps 2–3 (committee + vote).</li>
+    <li><b>Conference committee</b> — if the House and Senate versions differ, members from both work out one version, and both chambers vote again.</li>
+    <li><b>President's desk</b> — 3 choices:</li>
+  </ol>
+  <div class="fork"><div><b>✍️ Sign</b><br>→ LAW</div><div><b>❌ Veto</b><br>→ back to Congress. Override with <b>2/3 of both houses</b> → LAW</div><div><b>🤷 Do nothing 10 days</b><br>Congress in session → LAW<br>Congress adjourned → <b>pocket veto</b> (dies)</div></div>
+  <div class="card" style="margin-top:14px"><b>Override math:</b> 2/3 ≈ <b>67%</b>.  House: 2/3 of 435 = <b>290</b> votes. Senate: 2/3 of 100 = <b>67</b> votes.<br><b>Passing math:</b> more than half. House: <b>218</b> of 435. Senate: <b>51</b> of 100 (the Vice President breaks a 50–50 tie).</div>
+  <div class="watch"><b>⚠️ Watch out — common mistakes</b><ul>
+    <li>"51%" is close, but the better answer is a <b>simple majority — more than half</b>.</li>
+    <li>A veto override takes <b>2/3</b> of both houses. As a percent that's about <b>67%</b>.</li>
+    <li>A veto isn't the end — Congress can override it.</li>
+  </ul></div>
+  <div class="prac" id="p-bills"></div>
+</section>
+
+<!-- BOSS -->
+<section id="boss">
+  <h2>🏆 Boss Level: get the bill passed</h2>
+  <div class="card" id="boss1">
+    <h3 style="margin-top:0">Part 1 — Put the bill's journey in order</h3>
+    <p class="small">Tap the steps in the right order. Wrong taps shake.</p>
+    <ol class="placed" id="placed"></ol>
+    <div class="chips" id="chips"></div>
+    <div class="row"><button class="btn dark" id="resetOrder">Start over</button><span id="orderMsg" class="small"></span></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Part 2 — The President vetoed it! Does the override work?</h3>
+    <p class="small">Override needs 2/3 of <b>both</b> houses: House ≥ 290 of 435 and Senate ≥ 67 of 100. Red line = 2/3 mark.</p>
+    <div id="veto"></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <h2>📝 Test-day quiz</h2>
+  <p>10 mixed questions from every tab. One try each, like the real thing.</p>
+  <div class="prac" id="quizBox"></div>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+var errBox=document.getElementById('err');
+window.onerror=function(m,s,l,c){errBox.style.display='block';errBox.textContent='Something broke: '+m+' (line '+l+'). Try opening in Safari or Chrome.';};
+
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+var stars=parseInt(store('cq_stars')||'0',10)||0;
+function addStar(n){stars+=n||1;document.getElementById('starCount').textContent=stars;store('cq_stars',String(stars));}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+
+// Question format: [question, correct, [wrongs], hint, why]
+var BANK={
+road:[
+["Before the Constitution, the United States was run under the…","Articles of Confederation",["Declaration of Independence","Bill of Rights","Magna Carta"],"It was America's first plan of government, and it was weak.","The Articles of Confederation (1781) were the first plan — weak on purpose, which caused problems."],
+["What was a big weakness of the Articles of Confederation?","Congress couldn't collect taxes",["The President had too much power","The Supreme Court was too strong","Congress could overrule every state law"],"Think about money. How did the government pay its bills?","Under the Articles, Congress had no power to tax, no President, and no national courts."],
+["Why was the Philadelphia Convention called in 1787?","To fix the weak Articles of Confederation",["To declare independence from Britain","To elect the first President","To write the Bill of Rights"],"They were sent to revise something that wasn't working.","Delegates were sent to revise the Articles — they ended up replacing them with a new Constitution."],
+["How many delegates attended the Constitutional Convention?","55",["13","100","435"],"It's a number in the 50s.","55 delegates from 12 states (Rhode Island didn't come)."],
+["Which state refused to send delegates to the Convention?","Rhode Island",["Virginia","New Jersey","Pennsylvania"],"The smallest state.","Rhode Island stayed home, so only 12 of 13 states were there."],
+["The Virginia Plan said representation in Congress should be based on…","Population",["Equal votes for every state","Land area","Wealth"],"Big states liked this plan.","Virginia Plan = by population, which helps big states."],
+["Who wrote the Virginia Plan?","James Madison",["George Washington","Alexander Hamilton","William Paterson"],"He's called the 'Father of the Constitution.'","James Madison wrote the Virginia Plan."],
+["The New Jersey Plan said each state should get…","Equal representation",["Representation by population","No representation","Representation by number of farms"],"Small states liked this plan.","New Jersey Plan = every state equal, which protects small states."],
+["What did the Great Compromise create?","A House based on population and a Senate with 2 per state",["One house where every state is equal","Two houses both based on population","A Congress with no Senate"],"It used one idea from each plan — one for each house.","Great Compromise: House by population (Virginia idea) + Senate equal, 2 per state (New Jersey idea)."],
+["What did the 3/5 Compromise decide?","3 of every 5 enslaved people would be counted for representation and taxes",["3/5 of states had to approve each law","Enslaved people got 3/5 of a vote","Slavery would end in 3 to 5 years"],"It was about counting population for House seats.","Every 5 enslaved people counted as 3 for both House seats and taxes."],
+["Which side wanted enslaved people counted for representation?","Southern states",["Northern states","Small states","Anti-Federalists"],"More people counted = more House seats for whom?","Southern states wanted them counted to get more seats in the House."],
+["The Federalists…","supported the Constitution and a stronger national government",["opposed the Constitution","wanted a king","wanted to keep the Articles"],"Federal-ists liked the federal (national) government.","Federalists (Hamilton, Madison, Jay) supported ratification."],
+["What did the Anti-Federalists demand before they'd accept the Constitution?","A Bill of Rights",["A king","Getting rid of the states","A stronger President"],"They feared the national government would crush individual rights.","Anti-Federalists thought the national government had too much power and demanded a Bill of Rights, which was added in 1791."],
+["The Federalist Papers were…","85 essays by Hamilton, Madison, and Jay urging people to ratify",["Letters to King George III","The first 10 amendments","Essays against the Constitution"],"Written in newspapers under the name 'Publius.'","85 essays, mainly to convince New York to ratify."],
+["How many states had to ratify the Constitution for it to take effect?","9 of 13",["All 13","7 of 13","3/4 of the states"],"It's in Article VII.","Article VII required 9 of 13. New Hampshire was the 9th, in 1788."],
+["What is a compromise?","Each side gives up something to reach an agreement",["One side gets everything","A court picks the winner","Voting until everyone agrees"],"Think 'meet in the middle.'","Compromise = both sides give a little. The Constitution was built on them."]
+],
+map:[
+["What is the Preamble?","The introduction that states the Constitution's goals",["The First Amendment","A list of rights","Article I"],"It starts with 'We the People…'","The Preamble is the opening — it explains why the Constitution exists."],
+["The first three words of the Constitution are…","We the People",["Congress shall make","All men are","In God we"],"It means the power comes from the people.","'We the People' — the government gets its power from the people."],
+["Article I is about the…","Legislative branch (Congress)",["Executive branch","Judicial branch","Amendments"],"L-E-J: Large Elephants Jump.","Article I = Legislative = Congress."],
+["Article II is about the…","Executive branch (the President)",["Legislative branch","Judicial branch","The states"],"L-E-J: second letter.","Article II = Executive = President."],
+["Article III is about the…","Judicial branch (the courts)",["Executive branch","Ratification","Legislative branch"],"L-E-J: third letter.","Article III = Judicial = Supreme Court and lower courts."],
+["Article IV is about…","How the states relate to each other and to the national government",["Ratification","How to amend","The Supreme Court"],"States Amend Supreme Rules — the 4th word.","Article IV: states must respect each other's laws and records, and it explains how new states join."],
+["Article V explains…","How to amend (change) the Constitution",["How to ratify the Constitution","The President's powers","Supremacy"],"States Amend… — the 5th word.","Article V = the amendment process."],
+["Article VI says the Constitution is…","The supreme law of the land",["Only for the states","Temporary","Less powerful than state laws"],"…Supreme Rules — the 6th word.","Article VI = Supremacy Clause: if a state law conflicts with the Constitution, the Constitution wins."],
+["Article VII is about…","Ratification — 9 of 13 states had to approve",["Amendments","The Bill of Rights","The President"],"Last word of the trick: Rules → Ratification.","Article VII = ratification by 9 of 13 states."],
+["A state must honor a driver's license or court ruling from another state. Which article?","Article IV",["Article I","Article VI","Article VII"],"It's the 'States' article.","Article IV covers how states treat each other."],
+["The Bill of Rights is…","The first 10 amendments",["Articles 1–10","The Preamble","Article VII"],"Amendments, not Articles.","The first 10 amendments, added in 1791."],
+["How many amendments does the Constitution have today?","27",["10","22","50"],"More than 20, fewer than 30.","27 amendments. The first 10 are the Bill of Rights."],
+["To PROPOSE an amendment, you need…","2/3 of both the House and the Senate",["All of Congress","A simple majority of Congress","The President's signature"],"Not ALL of Congress — a fraction.","Propose: 2/3 of both houses. Ratify: 3/4 of the states."],
+["To RATIFY an amendment, you need…","3/4 of the states",["All 50 states","2/3 of the states","9 states"],"38 out of 50.","3/4 of the states = 38 of 50."],
+["Which amendment protects against illegal searches?","4th",["8th","1st","10th"],"Think: the 4 walls of your house.","4th Amendment = searches and seizures."],
+["Which amendment bans cruel and unusual punishment?","8th",["4th","13th","5th"],"Not the searches one.","8th Amendment = no cruel and unusual punishment."],
+["Which amendment ended slavery?","13th",["19th","22nd","1st"],"Passed right after the Civil War, in 1865.","13th Amendment (1865)."],
+["Which amendment gave women the right to vote?","19th",["13th","22nd","10th"],"Passed in 1920.","19th Amendment (1920)."],
+["Which amendment limits the President to two terms?","22nd",["19th","10th","8th"],"Passed after FDR won four elections.","22nd Amendment."],
+["Which amendment protects freedom of speech and religion?","1st",["4th","2nd","10th"],"The very first one.","1st Amendment = speech, religion, press, assembly, petition."]
+],
+branches:[
+["What is the main job of the legislative branch (Congress)?","Make laws",["Enforce laws","Interpret laws","Command the army"],"Legislate = to make laws.","Congress makes the laws."],
+["What is the main job of the executive branch?","Enforce (carry out) laws",["Make laws","Interpret laws","Approve judges"],"Execute = carry out.","The President enforces the laws."],
+["What is the main job of the judicial branch?","Interpret laws",["Make laws","Enforce laws","Declare war"],"Judges decide what laws mean.","The courts interpret laws and decide whether they follow the Constitution."],
+["Congress is bicameral. That means it has…","Two houses — the House and the Senate",["Two Presidents","Two political parties","Two capitals"],"Bi = two. 'Cameral' = chamber or room.","Bicameral = two chambers: House of Representatives + Senate."],
+["How many members are in the House of Representatives?","435",["365","100","535"],"More than 400. It's the number the House is capped at.","435 — the House is capped at that number."],
+["How many senators does each state have?","2",["1","Depends on population","4"],"Equal for every state.","Every state gets 2 → 100 senators total."],
+["How many total members are in Congress?","535",["435","100","365"],"House + Senate.","435 + 100 = 535."],
+["House seats are based on…","State population",["Equal per state","Land area","Age of the state"],"Virginia Plan idea.","More people = more representatives."],
+["Originally, states got one representative for every…","30,000 people",["10,000 people","1 million people","100 people"],"It's a round number in the tens of thousands.","1 for every 30,000. Today one rep covers about 760,000 people."],
+["Which is more representative of the PEOPLE?","The House",["The Senate","The Supreme Court","The Cabinet"],"Which one is based on population?","The House follows population; the Senate is fair to the states."],
+["The executive branch includes the President, Vice President, and…","the Cabinet",["the Senate","the Supreme Court","the governors"],"The President's advisers who run departments.","President, VP, and Cabinet."],
+["The first Cabinet had 4 positions. How many today?","15",["9","50","27"],"Hint: there are more than 10.","4 then, 15 today (Defense, Homeland Security, Veterans Affairs, State, Treasury…)."],
+["Which of these is a real Cabinet department?","Department of Homeland Security",["Department of Congress","Department of the Supreme Court","Department of Senators"],"Spelling tip: Home-land Se-cur-i-ty.","Homeland Security is one of the 15 departments."],
+["What was the White House originally called?","The President's House",["The Capitol","Independence Hall","Monticello"],"Two words: whose house was it?","It was called the President's House (also the 'Executive Mansion')."],
+["What law created the federal court system?","The Judiciary Act of 1789",["The Bill of Rights","Marbury v. Madison","The Federalist Papers"],"Spelling: J-u-d-i-c-i-a-r-y.","Congress passed the Judiciary Act of 1789."],
+["The Supreme Court started with 6 justices. How many today?","9",["6","12","15"],"An odd number avoids ties.","9 justices today."],
+["How does someone become a Supreme Court justice?","Nominated by the President, approved by the Senate",["Elected by the people","Picked by the House","Appointed by the Chief Justice"],"Two branches are involved.","President nominates → Senate confirms. A check and balance!"],
+["What is the Supreme Court's most important power?","Judicial review",["Veto","Impeachment","Declaring war"],"It lets the Court strike down laws.","Judicial review: the power to declare a law unconstitutional."],
+["Which 1803 case established judicial review?","Marbury v. Madison",["Brown v. Board","Roe v. Wade","McCulloch v. Maryland"],"The case is named after two people.","Marbury v. Madison (1803)."],
+["Who is the commander in chief of the military?","The President",["Congress","The Secretary of Defense","The Supreme Court"],"Executive branch.","The President commands the military, but only Congress can declare war."]
+],
+checks:[
+["What is federalism?","Dividing power between the national and state governments",["Splitting power among the 3 branches","Letting the President make all decisions","Getting rid of the states"],"Up and down, not side to side.","Federalism = division between national and state. (Splitting among branches is separation of powers.)"],
+["What is separation of powers?","Splitting power among the 3 branches",["Dividing power between national and state governments","Separating church and state","Splitting Congress into 2 houses"],"Side to side.","Separation of powers = legislative, executive, judicial."],
+["Which is a power of the NATIONAL government only?","Declaring war",["Running public schools","Issuing driver's licenses","Running elections"],"Think: things the whole country does together.","Declaring war, printing money, keeping an army, and making treaties are national."],
+["Which is a power of the STATES?","Running public schools",["Printing money","Declaring war","Making treaties"],"Things that are local.","States run schools, elections, licenses, and local roads."],
+["Which power do BOTH the national and state governments have?","Collecting taxes",["Declaring war","Printing money","Making treaties"],"You pay both federal and state…","Taxes are a shared (concurrent) power."],
+["The 10th Amendment says powers not given to the national government belong to…","the states or the people",["the President","the Supreme Court","Congress"],"Think: who's left besides the national government?","Reserved powers go to the states or the people."],
+["What is a 'check'?","A way for one branch to limit another branch's power",["A payment from the government","A type of law","A vote by the people"],"Like hockey — stopping someone.","A check limits power so no branch becomes too strong."],
+["How can the President check Congress?","Veto a bill",["Impeach members","Declare a law unconstitutional","Approve judges"],"The President's 'no' on a bill.","The veto."],
+["How can Congress check a veto?","Override it with 2/3 of both houses",["Ask the Supreme Court to sign it","Pass it again with a simple majority","Impeach the Vice President"],"A bigger vote than normal.","2/3 of the House AND 2/3 of the Senate."],
+["How does the Supreme Court check Congress and the President?","Judicial review — declaring laws unconstitutional",["Vetoing bills","Impeaching the President","Approving treaties"],"Marbury v. Madison.","Judicial review."],
+["Who must approve the President's appointments (judges, Cabinet)?","The Senate",["The House","The Supreme Court","The voters"],"The smaller chamber.","The Senate confirms appointments."],
+["Who has the power to impeach (formally charge) a President?","The House",["The Senate","The Supreme Court","The Vice President"],"The House charges; the other chamber holds the trial.","House impeaches → Senate holds the trial."],
+["How much of the Senate must vote to remove an impeached President?","2/3",["A simple majority","3/4","All 100"],"Same fraction as a veto override.","2/3 of the Senate (67 votes)."],
+["How many presidents have been impeached?","3",["0","1","5"],"A small number — and none were removed.","Andrew Johnson, Bill Clinton, and Donald Trump (twice). None were removed."],
+["Who is the only branch that can declare war?","Congress",["The President","The Supreme Court","The Cabinet"],"Article I.","Only Congress can declare war."],
+["Why did the founders build in so many checks and balances?","To keep any branch from becoming too powerful",["To make laws pass faster","To give the President more power","To get rid of the states"],"They had just fought a war against a king.","To prevent any one branch from becoming too powerful."]
+],
+bills:[
+["Who can introduce a bill in Congress?","A member of Congress",["The President","A Supreme Court justice","Any citizen, directly"],"Anyone can suggest an idea, but…","Only a senator or representative can introduce it."],
+["Where must tax (revenue) bills start?","The House",["The Senate","The White House","The Supreme Court"],"The chamber closest to the people.","Tax bills must start in the House."],
+["After a bill is introduced, where does it go first?","A committee",["The President","The Supreme Court","The other chamber"],"A small group studies it first.","Committees study, change, and vote on bills. Most bills die here."],
+["What vote does a bill need to pass the House or Senate?","A simple majority (more than half)",["2/3","3/4","Everyone"],"Not 2/3 — that's for overrides.","More than half. In the Senate that's 51 of 100; in the House, 218 of 435."],
+["After one chamber passes a bill, what happens next?","It goes to the other chamber",["It becomes law","It goes to the Supreme Court","The President vetoes it"],"Both sides of Congress must approve.","The other chamber repeats committee + vote."],
+["If the House and Senate pass different versions, what fixes it?","A conference committee",["The Supreme Court","The Vice President","A national vote"],"Members from both chambers meet.","A conference committee writes one version; both chambers vote again."],
+["When a bill reaches the President, what are the choices?","Sign it, veto it, or do nothing",["Only sign it","Send it to the Supreme Court","Change the wording"],"There are three.","Sign → law. Veto → back to Congress. Do nothing → depends on whether Congress is in session."],
+["If the President signs a bill, it…","becomes a law",["goes back to committee","goes to the states","goes to the Supreme Court"],"The happy ending.","Signed = law."],
+["What does Congress need to override a veto?","2/3 of both the House and the Senate",["A simple majority","3/4 of the states","The Supreme Court's approval"],"About 67%.","2/3 of both houses."],
+["2/3 as a percent is about…","67%",["51%","75%","23%"],"2 ÷ 3 = ?","2/3 ≈ 66.7%, so about 67%."],
+["If all 435 members vote, how many House votes override a veto?","290",["218","300","435"],"2/3 of 435.","435 × 2/3 = 290."],
+["How many Senate votes override a veto?","67",["51","60","100"],"2/3 of 100, rounded up.","2/3 of 100 = 66.7 → 67."],
+["The President doesn't sign a bill for 10 days while Congress is in session. What happens?","It becomes law without a signature",["It dies","It goes to the Supreme Court","It goes back to committee"],"Doing nothing doesn't block it — unless Congress has left.","It becomes law. (If Congress adjourns during those 10 days, it's a pocket veto.)"],
+["What is a pocket veto?","The President doesn't sign, and Congress adjourns within 10 days, so the bill dies",["The President carries the bill around","Congress overrides a veto","The Supreme Court strikes down a law"],"Like sticking the bill in a pocket and forgetting it.","Congress isn't in session to receive it, so the bill dies."],
+["To pass any law, what has to happen?","Both houses of Congress must approve the same version",["Only the House must approve","Only the Senate must approve","The Supreme Court must approve"],"Two parts of Congress.","Both houses must pass it, then the President signs (or Congress overrides a veto)."]
+]};
+var NAMES={road:'Road to the Constitution',map:'Constitution Map',branches:'Three Branches',checks:'Federalism + Checks',bills:'Bill → Law'};
+
+function practice(boxId,key){
+  var box=document.getElementById(boxId),deck=[],cur,misses,done;
+  function next(){
+    if(!deck.length)deck=shuffle(BANK[key]);
+    cur=deck.pop();misses=0;done=false;render();
+  }
+  function render(){
+    box.innerHTML='';
+    box.appendChild(el('h3',null,'Practice: '+NAMES[key]+' <span class="small">· endless · ⭐ for first-try right</span>'));
+    box.appendChild(el('div','q',cur[0]));
+    var opts=el('div','opts');var choices=shuffle([cur[1]].concat(cur[2]));
+    var fb=el('div','fb');
+    choices.forEach(function(c){
+      var b=el('button','opt');b.textContent=c;
+      b.onclick=function(){
+        if(done)return;
+        if(c===cur[1]){
+          done=true;b.classList.add('right');
+          if(misses===0){addStar();fb.className='fb show ok';fb.innerHTML='✅ Yes! +1 ⭐ — '+cur[4];}
+          else{fb.className='fb show ok';fb.innerHTML='✅ Got it. '+cur[4];}
+          lock();
+        }else{
+          misses++;b.classList.add('wrong');b.disabled=true;
+          if(misses===1){fb.className='fb show hint';fb.innerHTML='💡 Hint: '+cur[3];}
+          else{done=true;fb.className='fb show ex';fb.innerHTML='📘 The answer is <b>'+cur[1]+'</b>. '+cur[4];
+            Array.prototype.forEach.call(opts.children,function(o){if(o.textContent===cur[1])o.classList.add('right');});lock();}
+        }
+      };
+      opts.appendChild(b);
+    });
+    function lock(){Array.prototype.forEach.call(opts.children,function(o){o.disabled=true;});nb.style.display='inline-block';}
+    box.appendChild(opts);box.appendChild(fb);
+    var row=el('div','row');var nb=el('button','btn','Next question →');nb.style.display='none';nb.onclick=next;row.appendChild(nb);box.appendChild(row);
+  }
+  next();
+}
+
+// Articles map
+var ARTS=[
+['I','Legislative branch — Congress','Makes the laws. House (435, by population, 2-yr terms) + Senate (100, 2 per state, 6-yr terms). Powers: tax, declare war, print money, keep an army. The longest article.'],
+['II','Executive branch — the President','Enforces the laws. President, Vice President, Cabinet. 4-yr terms; commander in chief; signs or vetoes bills; makes treaties; nominates judges.'],
+['III','Judicial branch — the courts','Interprets the laws. Creates the Supreme Court; Congress creates lower courts. Judges serve for life ("good behavior").'],
+['IV','The states','States must respect each other\'s laws, records, and court rulings ("full faith and credit"). Explains how new states join.'],
+['V','Amendments','How to change the Constitution: propose with 2/3 of both houses → ratify with 3/4 of the states.'],
+['VI','Supremacy','The Constitution is the "supreme law of the land." Federal law beats conflicting state law. Officials swear an oath to support it.'],
+['VII','Ratification','The Constitution took effect once 9 of the 13 states ratified it (1788).']];
+var arts=document.getElementById('arts');
+ARTS.forEach(function(a){var d=el('div','art','<div class="num">'+a[0]+'</div><div><b>'+a[1]+'</b><div class="more">'+a[2]+'</div></div>');d.onclick=function(){d.classList.toggle('open');};arts.appendChild(d);});
+
+// Boss part 1
+var STEPS=['Member of Congress introduces the bill','Committee studies it and votes','First chamber debates and votes (majority)','Bill goes to the other chamber','Other chamber: committee, then a floor vote','Conference committee fixes any differences','President signs or vetoes','If vetoed: Congress overrides with 2/3 of both houses'];
+var placedN=0,bossDone=store('cq_boss1')==='1';
+function buildOrder(){
+  placedN=0;var ch=document.getElementById('chips'),pl=document.getElementById('placed');ch.innerHTML='';pl.innerHTML='';document.getElementById('orderMsg').textContent='';
+  shuffle(STEPS.map(function(s,i){return i;})).forEach(function(i){
+    var c=el('button','chip');c.textContent=STEPS[i];
+    c.onclick=function(){
+      if(c.classList.contains('done'))return;
+      if(i===placedN){c.classList.add('done');c.style.display='none';pl.appendChild(el('li',null,STEPS[i]));placedN++;
+        if(placedN===STEPS.length){document.getElementById('orderMsg').innerHTML='🏆 <b>Perfect order!</b> '+(bossDone?'':'+3 ⭐');if(!bossDone){addStar(3);bossDone=true;store('cq_boss1','1');}}}
+      else{c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');
+        document.getElementById('orderMsg').textContent='Not yet — what has to happen before that?';}
+    };ch.appendChild(c);});
+}
+document.getElementById('resetOrder').onclick=buildOrder;
+
+// Boss part 2: veto override generator
+function vetoRound(){
+  var box=document.getElementById('veto');box.innerHTML='';
+  var h=Math.random()<.5?randInt(270,320):randInt(285,295), s=Math.random()<.5?randInt(58,75):randInt(64,69);
+  var ok=h>=290&&s>=67;
+  function bar(label,v,tot,need){return '<div style="margin:10px 0"><b>'+label+':</b> '+v+' of '+tot+' vote to override <span class="small">('+Math.round(v/tot*100)+'%)</span><div class="meter"><i style="width:'+(v/tot*100)+'%"></i><b style="left:'+(need/tot*100)+'%"></b></div></div>';}
+  box.innerHTML=bar('House',h,435,290)+bar('Senate',s,100,67);
+  var row=el('div','row');var fb=el('div','fb');
+  [['✅ Override works — it\'s LAW',true],['❌ Override fails — bill dies',false]].forEach(function(o){
+    var b=el('button','btn'+(o[1]?'':' dark'),o[0]);
+    b.onclick=function(){if(row.dataset.done)return;row.dataset.done='1';
+      var why='House needs 290 (has '+h+(h>=290?' ✔':' ✘')+'), Senate needs 67 (has '+s+(s>=67?' ✔':' ✘')+'). '+(ok?'Both cleared 2/3, so it becomes law without the President.':'Both houses must hit 2/3 — missing either one kills it.');
+      if(o[1]===ok){addStar();fb.className='fb show ok';fb.style.background='#e6f8ee';fb.style.color='#1c5c37';fb.innerHTML='Correct! +1 ⭐ '+why;}
+      else{fb.className='fb show ex';fb.style.background='#fdeceb';fb.style.color='#8a2a20';fb.innerHTML='Not quite. '+why;}
+      nb.style.display='inline-block';};
+    row.appendChild(b);});
+  var nb=el('button','btn ghost','Next vote →');nb.style.display='none';nb.style.color='var(--navy)';nb.style.borderColor='var(--navy)';nb.onclick=vetoRound;row.appendChild(nb);
+  box.appendChild(row);box.appendChild(fb);
+}
+function randInt(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+
+// Quiz
+function startQuiz(){
+  var box=document.getElementById('quizBox'),qs=[];
+  ['road','map','branches','checks','bills'].forEach(function(k){qs=qs.concat(shuffle(BANK[k]).slice(0,2));});
+  qs=shuffle(qs);var i=0,score=0,missed=[];
+  function show(){
+    box.innerHTML='';
+    if(i>=qs.length){
+      var r=el('div',null,'<h3>Done!</h3><div class="score">'+score+' / 10</div><p>'+(score>=9?'🔥 Test-ready.':score>=7?'👍 Solid — review the misses below.':'Keep going — hit the tabs for the topics below, then try again.')+'</p>');
+      if(score>=8){addStar(2);r.innerHTML+='<p>+2 ⭐ bonus for 8 or better</p>';}
+      if(missed.length){r.innerHTML+='<h3>Review</h3>'+missed.map(function(m){return '<p><b>'+m[0]+'</b><br>✔ '+m[1]+'<br><span class="small">'+m[4]+'</span></p>';}).join('');}
+      box.appendChild(r);var rb=el('button','btn','New quiz');rb.onclick=startQuiz;box.appendChild(rb);return;}
+    var q=qs[i];
+    box.appendChild(el('h3',null,'Question '+(i+1)+' of 10'));
+    box.appendChild(el('div','q',q[0]));
+    var opts=el('div','opts'),fb=el('div','fb');
+    shuffle([q[1]].concat(q[2])).forEach(function(c){var b=el('button','opt');b.textContent=c;
+      b.onclick=function(){Array.prototype.forEach.call(opts.children,function(o){o.disabled=true;if(o.textContent===q[1])o.classList.add('right');});
+        if(c===q[1]){score++;fb.className='fb show ok';fb.innerHTML='✅ Correct.';}else{b.classList.add('wrong');missed.push(q);fb.className='fb show ex';fb.innerHTML='📘 '+q[4];}
+        nb.style.display='inline-block';};opts.appendChild(b);});
+    box.appendChild(opts);box.appendChild(fb);
+    var row=el('div','row'),nb=el('button','btn',i===9?'See score →':'Next →');nb.style.display='none';nb.onclick=function(){i++;show();};row.appendChild(nb);box.appendChild(row);
+  }
+  show();
+}
+
+// Tabs
+var TABS=[['road','📜 Road'],['map','🗺️ Articles'],['branches','🏛️ Branches'],['checks','⚖️ Checks'],['bills','📨 Bill→Law'],['boss','🏆 Boss'],['quiz','📝 Quiz']];
+var nav=document.getElementById('tabs');
+function go(id){TABS.forEach(function(t){document.getElementById(t[0]).classList.toggle('on',t[0]===id);});
+  Array.prototype.forEach.call(nav.children,function(b){b.classList.toggle('on',b.dataset.id===id);});
+  window.scrollTo(0,0);store('cq_tab',id);}
+TABS.forEach(function(t){var b=el('button',null,t[1]);b.dataset.id=t[0];b.onclick=function(){go(t[0]);};nav.appendChild(b);});
+
+['road','map','branches','checks','bills'].forEach(function(k){practice('p-'+k,k);});
+buildOrder();vetoRound();startQuiz();
+document.getElementById('starCount').textContent=stars;
+var saved=store('cq_tab');go(saved&&document.getElementById(saved)?saved:'road');
+document.getElementById('loading').style.display='none';
+document.getElementById('app').style.display='block';
+})();
+</script>
+</body>
+</html>
