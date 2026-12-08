@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line Lab – Standard Form Word Problems | The Homework Engineer</title>
+<meta name="description" content="Free interactive Algebra 1 study guide for standard-form word problems: fill in solution tables, write Ax + By = C from a story, solve for y, find intercepts, graph with evenly scaled axes, use the slope formula, then take a test-day quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#142030;--navy2:#1d2d44;--gold:#F6BD45;--cream:#fbf6ea;--ink:#1b2430;--muted:#5d6b7c;--good:#1f8a4c;--bad:#c0392b;--line:#e4dccb;--blue:#2f6fb5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-text-size-adjust:100%}
+header{background:var(--navy);color:#fff;padding:16px 16px 0;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:900px;margin:0 auto}
+h1{font-family:Fraunces,Georgia,serif;font-size:1.35rem;margin:0}
+h1 span{color:var(--gold)}
+.stars{background:var(--navy2);border:1px solid #33465f;border-radius:20px;padding:4px 12px;font-weight:700;white-space:nowrap}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0 10px;max-width:900px;margin:0 auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:transparent;color:#cfd8e3;border:1px solid #3a4d66;border-radius:18px;padding:7px 13px;font:600 .88rem Inter,sans-serif;cursor:pointer}
+nav button.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+main{max-width:900px;margin:0 auto;padding:16px 14px 60px}
+section{display:none}section.on{display:block}
+h2{font-family:Fraunces,Georgia,serif;font-size:1.5rem;margin:6px 0 10px;color:var(--navy)}
+h3{margin:18px 0 8px;font-size:1.05rem;color:var(--navy)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.watch{background:#fff4dc;border-left:5px solid var(--gold);border-radius:0;padding:12px 14px;margin:12px 0}
+.watch b:first-child{display:block;margin-bottom:4px}
+.watch ul{margin:4px 0 0 18px;padding:0}.watch li{margin:4px 0}
+.eq{font:700 1.15rem "Courier New",monospace;background:#f4efe2;border-radius:8px;padding:8px 12px;display:inline-block;margin:4px 0}
+.prac{background:var(--navy);color:#fff;border-radius:16px;padding:16px;margin:18px 0}
+.prac h3{color:var(--gold);margin-top:0}
+.q{font-size:1.06rem;font-weight:600;margin:6px 0 12px}
+.q .eq{color:var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:#fff;color:var(--ink);border:2px solid transparent;border-radius:12px;padding:11px 13px;font:500 .98rem Inter,sans-serif;cursor:pointer}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#4bd17f;background:#e6f8ee}
+.opt.wrong{border-color:#ff7b6b;background:#fdeceb;color:#8a2a20;text-decoration:line-through}
+.num-in{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.num-in input{font:600 1.1rem Inter,sans-serif;padding:9px 12px;border-radius:10px;border:2px solid #3a4d66;width:150px}
+.num-in input.ok{border-color:#4bd17f}.num-in input.no{border-color:#ff7b6b}
+.fb{margin-top:12px;padding:10px 12px;border-radius:10px;display:none;font-size:.95rem}
+.fb.show{display:block}
+.fb.hint{background:#2b3d56;color:#ffe7ad}
+.fb.ok{background:#173d2a;color:#c9f5da}
+.fb.ex{background:#3d2a17;color:#ffe0bf}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:10px;padding:10px 16px;font:700 .95rem Inter,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn.dark{background:var(--navy);color:#fff}
+.small{font-size:.85rem;color:var(--muted)}
+.prac .small{color:#a9b6c6}
+table.t{border-collapse:collapse;margin:8px 0;font-size:.98rem;background:#fff}
+table.t td,table.t th{border:1px solid var(--line);padding:6px 14px;text-align:center}
+table.t th{background:#f4efe2;color:var(--navy)}
+.prac table.t{color:var(--ink)}
+.score{font:800 2.4rem Fraunces,serif;color:var(--navy)}
+.gwrap{background:#fff;border-radius:12px;padding:8px;max-width:420px}
+.gwrap svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.scale-opts .opt{font-family:"Courier New",monospace;font-size:.92rem}
+.steps{list-style:none;padding:0;margin:8px 0;counter-reset:s}
+.steps li{position:relative;padding:8px 10px 8px 44px;background:#fff;border:1px solid var(--line);border-radius:10px;margin:0 0 8px}
+.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:10px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.bossbar{display:flex;gap:6px;margin:8px 0 4px}
+.bossbar i{flex:1;height:8px;border-radius:4px;background:#3a4d66}
+.bossbar i.done{background:#4bd17f}.bossbar i.cur{background:var(--gold)}
+sub{font-size:.7em}
+#loading{max-width:520px;margin:40px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
+#err{display:none;background:#fdeceb;color:#8a2a20;border:1px solid #f3b7af;border-radius:10px;padding:12px;margin:12px;font-family:monospace;font-size:.85rem;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div id="err"></div>
+<div id="loading"><b>Loading Line Lab…</b><p class="small">Stuck here? Open this link in Safari or Chrome (email and Files previews don't run the interactive parts).</p></div>
+
+<div id="app" style="display:none">
+<header>
+  <a href="/" style="display:block;max-width:900px;margin:0 auto 6px;color:#fff;opacity:.85;font-size:.85rem;text-decoration:none">← The Homework Engineer</a>
+  <div class="top"><h1>Line <span>Lab</span></h1><div class="stars">⭐ <span id="starCount">0</span></div></div>
+  <nav id="tabs"></nav>
+</header>
+<main>
+
+<section id="table" data-tab="1 · Table">
+  <h2>Fill in the table</h2>
+  <div class="card">
+    <b>The story:</b> A truck carries jugs of water (40 lb each) and cases of paper towels (16 lb each). It can carry 2,000 lb total.
+    <p>Every row in the table is one way to load the truck. The total weight always has to be 2,000.</p>
+    <div class="eq">40w + 16t = 2000</div>
+    <h3>If you know one number, find the other</h3>
+    <ol class="steps">
+      <li>Plug in the number you know. <b>w = 10</b> → 40(10) + 16t = 2000</li>
+      <li>Multiply: 400 + 16t = 2000</li>
+      <li>Subtract to get the letter alone: 16t = 1600</li>
+      <li>Divide: t = 100. That row is (10, 100).</li>
+    </ol>
+    <p class="small">A 0 in the table is a real answer. t = 0 means "all water, no paper towels." Those rows are the <b>intercepts</b>.</p>
+  </div>
+  <div class="watch"><b>Watch out</b><ul>
+    <li>Check every row by plugging both numbers back in. They should add up to the total exactly.</li>
+    <li>Keep the columns straight. Each row has one value per column; don't stack two answers in one cell.</li>
+  </ul></div>
+  <div class="prac" id="p-table"></div>
+</section>
+
+<section id="equation" data-tab="2 · Equation">
+  <h2>Write the equation</h2>
+  <div class="card">
+    <p>Every "two things add up to a total" story has the same shape. It's called <b>standard form</b>:</p>
+    <div class="eq">(each thing) · (how many) + (each thing) · (how many) = total</div>
+    <div class="eq">A·x + B·y = C</div>
+    <table class="t"><tr><th>Story</th><th>Equation</th></tr>
+      <tr><td>40 lb jugs (w) + 16 lb cases (t), 2,000 lb</td><td>40w + 16t = 2000</td></tr>
+      <tr><td>$12 adult tickets (a) + $8 student tickets (s), $240</td><td>12a + 8s = 240</td></tr>
+    </table>
+  </div>
+  <div class="watch"><b>Watch out</b><ul>
+    <li><b>Use the problem's letters.</b> Writing 40x + 16y is a common slip. If the problem says w and t, write 40w + 16t = 2000.</li>
+    <li><b>Not "16t = 40w."</b> The two things aren't equal to each other. They <b>add up</b> to the total, so the equation needs a + and the total.</li>
+    <li>Each weight or price goes with its own letter. 40 goes with jugs, 16 with cases.</li>
+  </ul></div>
+  <div class="prac" id="p-equation"></div>
+</section>
+
+<section id="solve" data-tab="3 · Solve for y">
+  <h2>Solve for y: intercepts and slope</h2>
+  <div class="card">
+    <p>To graph fast, find where the line hits each axis (the <b>intercepts</b>). Set the other letter to 0.</p>
+    <table class="t"><tr><th>Intercept</th><th>Set</th><th>Truck</th></tr>
+      <tr><td>t-intercept (vertical axis)</td><td>w = 0</td><td>16t = 2000 → <b>t = 125</b></td></tr>
+      <tr><td>w-intercept (horizontal axis)</td><td>t = 0</td><td>40w = 2000 → <b>w = 50</b></td></tr>
+    </table>
+    <h3>Or turn it into slope-intercept form (y = mx + b)</h3>
+    <ol class="steps">
+      <li>40w + 16t = 2000</li>
+      <li>Subtract 40w from both sides: 16t = 2000 − 40w</li>
+      <li>Divide every term by 16: t = 125 − 2.5w</li>
+      <li>Reorder: <b>t = −2.5w + 125</b>. Slope m = −2.5, intercept b = 125.</li>
+    </ol>
+    <p class="small">The slope is negative: every extra jug of water means 2.5 fewer cases of paper towels.</p>
+  </div>
+  <div class="watch"><b>Watch out</b><ul>
+    <li>Get the letter you're solving for alone first, then divide.</li>
+    <li>When you divide, divide <b>every</b> term, including the one with the letter.</li>
+    <li>The slope keeps its minus sign. Here it's −2.5, not 2.5.</li>
+  </ul></div>
+  <div class="prac" id="p-solve"></div>
+</section>
+
+<section id="graph" data-tab="4 · Graph">
+  <h2>Graph it: even scale, straight line</h2>
+  <div class="card">
+    <ol class="steps">
+      <li><b>Find the two intercepts.</b> Truck: (0, 125) and (50, 0).</li>
+      <li><b>Pick a step for each axis.</b> The grid has 10 squares. Pick a count-by number so the biggest intercept fits. Horizontal: 50 → count by 5. Vertical: 125 → count by 25.</li>
+      <li><b>Number every line by the same step.</b> 0, 5, 10, 15, 20… with no skips.</li>
+      <li><b>Plot the intercepts and connect them with a ruler.</b> Standard form always makes a <b>straight</b> line.</li>
+      <li><b>Label the axes</b> with the problem's letters: w across, t up.</li>
+    </ol>
+  </div>
+  <div class="watch"><b>Watch out</b><ul>
+    <li><b>No skipped numbers.</b> A common slip is numbering 40, then 60. Skipping 50 puts every point after it in the wrong spot.</li><li><b>Straight, not curvy.</b> Connecting dots freehand makes a bendy line. Standard form always makes a straight line, so use a ruler.</li><li><b>Label with letters.</b> The axes are w and t, the problem's letters.</li>
+  </ul></div>
+  <div class="prac" id="p-graph"></div>
+</section>
+
+<section id="formulas" data-tab="5 · Formulas">
+  <h2>Know your formulas</h2>
+  <div class="card">
+    <table class="t"><tr><th>Name</th><th>Formula</th><th>Used for</th></tr>
+      <tr><td>Slope-intercept form</td><td><b>y = mx + b</b></td><td>m = slope, b = where it crosses the y-axis</td></tr>
+      <tr><td>Slope formula</td><td><b>m = (y<sub>2</sub> − y<sub>1</sub>) / (x<sub>2</sub> − x<sub>1</sub>)</b></td><td>Slope from two points</td></tr>
+      <tr><td>Standard form</td><td><b>Ax + By = C</b></td><td>"Adds up to a total" word problems</td></tr>
+    </table>
+    <h3>Slope from two points</h3>
+    <p>(10, 100) and (30, 50): m = (50 − 100) / (30 − 10) = −50 / 20 = <b>−2.5</b>. That's the same slope we got by solving for t.</p>
+  </div>
+  <div class="watch"><b>Watch out</b><ul>
+    <li><b>Little numbers go low.</b> Writing y² − y¹ is a common slip. Raised numbers mean "squared." Write y<sub>2</sub> − y<sub>1</sub>, with the numbers sitting low.</li><li><b>Label each one</b> if the directions ask. Missing labels can cost points even when the math is right.</li>
+    <li>Up/down change goes on top: y's on top, x's on the bottom.</li>
+    <li>Start with the same point on top and bottom (both 2's first, then both 1's).</li>
+  </ul></div>
+  <div class="prac" id="p-formulas"></div>
+</section>
+
+<section id="boss" data-tab="🏆 Boss">
+  <h2>🏆 Boss Level: load the truck</h2>
+  <div class="card">A truck carries jugs of water that weigh <b>40 lb</b> each and cases of paper towels that weigh <b>16 lb</b> each. It can carry <b>2,000 lb</b>. Work through it start to finish.</div>
+  <div class="prac" id="p-boss"></div>
+</section>
+
+<section id="quiz" data-tab="📝 Quiz">
+  <h2>📝 Test-day quiz</h2>
+  <p>10 mixed questions from every tab. One try each, like the real thing.</p>
+  <div class="prac" id="p-quiz"></div>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+var errBox=document.getElementById('err');
+window.onerror=function(m,s,l,c){errBox.style.display='block';errBox.textContent='Something broke: '+m+' (line '+l+'). Try opening in Safari or Chrome.';};
+
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+var stars=parseInt(store('ll_stars')||'0',10)||0;
+function addStar(n){stars+=n||1;document.getElementById('starCount').textContent=stars;store('ll_stars',String(stars));}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t;}return a;}
+function fmt(x){var r=Math.round(x*1000)/1000;return (r<0?'−':'')+Math.abs(r);}
+function frac(n,d){if(d<0){n=-n;d=-d;}var g=gcd(n,d)||1;n/=g;d/=g;var v=n/d;if(d===1)return fmt(n);var dec=Math.round(v*1000)/1000;var s=(n<0?'−':'')+Math.abs(n)+'/'+d;if(Math.abs(dec*d-n)<1e-9)s+=' (= '+fmt(v)+')';return s;}
+
+// ---------- contexts: A·x + B·y = C ----------
+var CTX=[
+ {x:'w',y:'t',xn:'jugs of water',yn:'cases of paper towels',A:40,B:16,C:2000,s:'A truck carries jugs of water that weigh 40 lb each and cases of paper towels that weigh 16 lb each. It can carry 2,000 lb.'},
+ {x:'b',y:'c',xn:'boxes',yn:'chairs',A:50,B:20,C:1000,s:'An elevator holds boxes that weigh 50 lb each and chairs that weigh 20 lb each. Its limit is 1,000 lb.'},
+ {x:'a',y:'s',xn:'adult tickets',yn:'student tickets',A:12,B:8,C:240,s:'Adult tickets cost $12 and student tickets cost $8. The class collected exactly $240.'},
+ {x:'c',y:'b',xn:'cookies',yn:'brownies',A:2,B:3,C:60,s:'At a bake sale, cookies cost $2 and brownies cost $3. The sale made $60.'},
+ {x:'l',y:'m',xn:'loaves of bread',yn:'batches of muffins',A:3,B:2,C:36,s:'A baker uses 3 cups of flour per loaf of bread and 2 cups per batch of muffins. She has 36 cups of flour.'},
+ {x:'t',y:'f',xn:'touchdowns',yn:'field goals',A:7,B:3,C:42,s:'A team scores 7 points per touchdown (with the extra point) and 3 points per field goal. They scored 42 points.'},
+ {x:'s',y:'c',xn:'sacks',yn:'crates',A:25,B:50,C:500,s:'A small boat carries sacks that weigh 25 kg and crates that weigh 50 kg. Its limit is 500 kg.'},
+ {x:'y',y:'s',xn:'yoga classes',yn:'spin classes',A:10,B:15,C:150,s:'Yoga classes cost $10 and spin classes cost $15. Maya spent $150.'},
+ {x:'t',y:'p',xn:'tomato plants',yn:'pepper plants',A:4,B:2,C:40,s:'Each tomato plant needs 4 sq ft of garden and each pepper plant needs 2 sq ft. The garden is 40 sq ft.'}
+];
+function eqStr(c){return c.A+c.x+' + '+c.B+c.y+' = '+c.C;}
+function xint(c){return c.C/c.A;}function yint(c){return c.C/c.B;}
+function solutions(c){var out=[];for(var x=0;x<=xint(c);x++){var r=c.C-c.A*x;if(r%c.B===0)out.push([x,r/c.B]);}return out;}
+
+// ---------- answer parsing ----------
+function parseNum(s){s=String(s).trim().replace(/−/g,'-').replace(/\s+/g,'').replace(/,/g,'');if(!s)return null;
+ var m=s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);if(m){var d=parseFloat(m[2]);if(d===0)return null;return {v:parseFloat(m[1])/d,frac:true,n:parseFloat(m[1]),d:d};}
+ if(/^-?\d*\.?\d+$/.test(s))return {v:parseFloat(s),frac:false};return null;}
+
+// ---------- generic practice engine ----------
+// q: {html, type:'mc'|'num', opts:[..], ans (string for mc / number for num), hint, why}
+function runQ(box,q,onDone,opts){opts=opts||{};box.innerHTML='';
+ var miss=0,done=false;
+ box.appendChild(el('div','q',q.html));
+ var fb=el('div','fb');
+ function finish(ok){done=true;if(onDone)onDone(ok,miss);}
+ function wrong(){miss++;if(opts.oneTry){fb.className='fb show ex';fb.innerHTML='<b>Not quite.</b> '+q.why;finish(false);return;}
+  if(miss===1){fb.className='fb show hint';fb.innerHTML='💡 '+q.hint;}else{fb.className='fb show ex';fb.innerHTML='<b>Here\'s how:</b> '+q.why;}}
+ function right(extra){fb.className='fb show ok';fb.innerHTML='✅ '+(miss===0?'Nice!':'Got it.')+' '+(extra||'')+(opts.oneTry?'':' <span class="small">'+q.why+'</span>');if(!opts.noStar&&miss<2)addStar(miss===0?2:1);finish(true);}
+ if(q.type==='mc'){var wrap=el('div','opts'+(q.cls?' '+q.cls:''));
+  shuffle(q.opts).forEach(function(o){var b=el('button','opt',o);b.onclick=function(){if(done)return;
+   if(o===q.ans){b.classList.add('right');Array.prototype.forEach.call(wrap.children,function(x){x.disabled=true;});right();}
+   else{b.classList.add('wrong');b.disabled=true;wrong();if(done){Array.prototype.forEach.call(wrap.children,function(x){x.disabled=true;if(x.innerHTML===q.ans)x.classList.add('right');});}}};wrap.appendChild(b);});
+  box.appendChild(wrap);}
+ else{var w=el('div','num-in');var inp=el('input');inp.setAttribute('inputmode','text');inp.setAttribute('autocomplete','off');inp.placeholder=q.ph||'answer';var go=el('button','btn','Check');var err=el('span','small');
+  w.appendChild(inp);w.appendChild(go);w.appendChild(err);box.appendChild(w);
+  function check(){if(done)return;var p=parseNum(inp.value);if(!p){err.textContent='Type a number like 25, -2.5, or -5/2';return;}err.textContent='';
+   if(Math.abs(p.v-q.ans)<1e-6){inp.className='ok';inp.disabled=true;go.disabled=true;var ex='';if(p.frac&&gcd(p.n,p.d)>1&&Number.isInteger(p.n)&&Number.isInteger(p.d))ex='Bonus: simplify '+p.n+'/'+p.d+' to '+frac(p.n,p.d)+'.';right(ex);}
+   else{inp.className='no';wrong();if(done){inp.disabled=true;go.disabled=true;}}}
+  go.onclick=check;inp.onkeydown=function(e){if(e.key==='Enter')check();};inp.oninput=function(){err.textContent='';inp.className='';};}
+ box.appendChild(fb);return fb;}
+
+function practice(id,title,gen){var box=document.getElementById(id);box.innerHTML='';box.appendChild(el('h3',null,title));
+ var area=el('div');box.appendChild(area);var row=el('div','row');var nxt=el('button','btn','Next problem →');row.appendChild(nxt);box.appendChild(row);
+ function load(){var q=gen();if(q.custom){q.custom(area);}else runQ(area,q);}nxt.onclick=load;load();}
+
+// ---------- generators ----------
+function genTable(){var c=pick(CTX),sol=solutions(c),pt=pick(sol),knowX=Math.random()<0.5;
+ var tbl='<table class="t"><tr><th>'+c.xn+', '+c.x+'</th><th>'+c.yn+', '+c.y+'</th></tr><tr><td>'+(knowX?pt[0]:'?')+'</td><td>'+(knowX?'?':pt[1])+'</td></tr></table>';
+ var known=knowX?c.x+' = '+pt[0]:c.y+' = '+pt[1],unk=knowX?c.y:c.x,ans=knowX?pt[1]:pt[0];
+ var step=knowX?(c.A+'('+pt[0]+') + '+c.B+c.y+' = '+c.C+' → '+(c.A*pt[0])+' + '+c.B+c.y+' = '+c.C+' → '+c.B+c.y+' = '+(c.C-c.A*pt[0])+' → '+c.y+' = '+pt[1])
+  :(c.A+c.x+' + '+c.B+'('+pt[1]+') = '+c.C+' → '+c.A+c.x+' + '+(c.B*pt[1])+' = '+c.C+' → '+c.A+c.x+' = '+(c.C-c.B*pt[1])+' → '+c.x+' = '+pt[0]);
+ return {type:'num',html:c.s+'<br><span class="eq">'+eqStr(c)+'</span>'+tbl+'If '+known+', what is '+unk+'?',ans:ans,ph:unk+' = ?',
+  hint:'Plug '+known+' into the equation, multiply, subtract, then divide.',why:step};}
+
+function genEquation(){var c=pick(CTX);
+ var right=eqStr(c),sw=c.B+c.x+' + '+c.A+c.y+' = '+c.C,eqa=c.B+c.y+' = '+c.A+c.x,sum=c.x+' + '+c.y+' = '+c.C;
+ return {type:'mc',html:c.s+'<br>Let '+c.x+' = '+c.xn+' and '+c.y+' = '+c.yn+'. Which equation fits?',opts:[right,sw,eqa,sum],ans:right,
+  hint:'Each number goes with its own letter, and the two parts add up to the total.',why:c.A+' goes with '+c.x+' ('+c.xn+'), '+c.B+' goes with '+c.y+' ('+c.yn+'), and together they make '+c.C+': '+right+'.'};}
+
+function genSolve(){var c=pick(CTX),kind=pick(['yint','xint','slope']);
+ if(kind==='yint')return {type:'num',html:'<span class="eq">'+eqStr(c)+'</span><br>Find the <b>'+c.y+'-intercept</b> (where the line crosses the vertical axis).',ans:yint(c),ph:c.y+' = ?',
+  hint:'Set '+c.x+' = 0. Then only '+c.B+c.y+' = '+c.C+' is left.',why:c.x+' = 0 → '+c.B+c.y+' = '+c.C+' → '+c.y+' = '+c.C+' ÷ '+c.B+' = '+fmt(yint(c))+'. The point is (0, '+fmt(yint(c))+').'};
+ if(kind==='xint')return {type:'num',html:'<span class="eq">'+eqStr(c)+'</span><br>Find the <b>'+c.x+'-intercept</b> (where the line crosses the horizontal axis).',ans:xint(c),ph:c.x+' = ?',
+  hint:'Set '+c.y+' = 0. Then only '+c.A+c.x+' = '+c.C+' is left.',why:c.y+' = 0 → '+c.A+c.x+' = '+c.C+' → '+c.x+' = '+c.C+' ÷ '+c.A+' = '+fmt(xint(c))+'. The point is ('+fmt(xint(c))+', 0).'};
+ var m=-c.A/c.B;
+ return {type:'num',html:'<span class="eq">'+eqStr(c)+'</span><br>Solve for '+c.y+'. In '+c.y+' = m'+c.x+' + b, what is the <b>slope m</b>?',ans:m,ph:'m = ?',
+  hint:'Subtract '+c.A+c.x+' from both sides, then divide every term by '+c.B+'. Keep the minus sign.',
+  why:c.B+c.y+' = '+c.C+' − '+c.A+c.x+' → '+c.y+' = '+fmt(yint(c))+' − '+frac(c.A,c.B)+c.x+' → m = '+frac(-c.A,c.B)+'.'};}
+
+var STEPS=[1,2,5,10,20,25,50,100];
+function bestStep(n){for(var i=0;i<STEPS.length;i++){var s=STEPS[i];if(s*10>=n&&n%s===0)return s;}return 100;}
+function labels(s,bad){var a=[];for(var i=0;i<=10;i++)a.push(i*s);if(bad){a=a.slice(0,5).concat(a.slice(6));a.push(a[a.length-1]+s);}return a;}
+function labStr(a){return a.slice(0,6).join(', ')+' … '+a[a.length-1];}
+function scaleOpts(n){var s=bestStep(n),i=STEPS.indexOf(s),o=[{t:labStr(labels(s)),ok:true,s:s}];
+ if(i>0)o.push({t:labStr(labels(STEPS[i-1])),ok:false,why:'Counting by '+STEPS[i-1]+' only reaches '+(STEPS[i-1]*10)+', so '+n+' falls off the grid.'});
+ else o.push({t:labStr(labels(STEPS[i+2])),ok:false,why:'That works, but the whole line gets squished into a couple of squares. Pick the smallest step that still fits '+n+'.'});
+ o.push({t:labStr(labels(s,true)),ok:false,why:'Look closely: it jumps from '+(4*s)+' to '+(6*s)+'. Every gap must be the same size, or the line bends.'});return o;}
+
+function genScale(){var c=pick(CTX),ax=Math.random()<0.5?'x':'y',n=ax==='x'?xint(c):yint(c),os=scaleOpts(n),r=os[0];
+ return {type:'mc',cls:'scale-opts',html:'<span class="eq">'+eqStr(c)+'</span><br>The '+(ax==='x'?c.x:c.y)+'-intercept is '+n+'. The grid has 10 squares. Which axis numbering is right?',
+  opts:os.map(function(o){return o.t;}),ans:r.t,hint:'You need to reach '+n+' in 10 equal steps, with no skipped numbers.',why:'Count by '+r.s+': 10 squares × '+r.s+' = '+(r.s*10)+', which fits '+n+', and every gap is the same size.'};}
+
+function genFormula(){var k=pick(['write','name','slope','slope']);
+ if(k==='write'){var ok='m = (y<sub>2</sub> − y<sub>1</sub>) / (x<sub>2</sub> − x<sub>1</sub>)';
+  return {type:'mc',html:'Which is the <b>slope formula</b>, written correctly?',opts:[ok,'m = (y<sup>2</sup> − y<sup>1</sup>) / (x<sup>2</sup> − x<sup>1</sup>)','m = (x<sub>2</sub> − x<sub>1</sub>) / (y<sub>2</sub> − y<sub>1</sub>)','m = (y<sub>2</sub> − x<sub>2</sub>) / (y<sub>1</sub> − x<sub>1</sub>)'],ans:ok,
+   hint:'Raised little numbers mean "squared." Here the 1 and 2 are just names: point 1 and point 2.',why:'The 1 and 2 sit <b>low</b> (subscripts) because they name the points. Raised numbers would mean y squared. Change in y goes on top.'};}
+ if(k==='name'){var f=pick([['y = mx + b','Slope-intercept form'],['m = (y<sub>2</sub> − y<sub>1</sub>) / (x<sub>2</sub> − x<sub>1</sub>)','Slope formula'],['Ax + By = C','Standard form']]);
+  return {type:'mc',html:'Label it: <span class="eq">'+f[0]+'</span>',opts:['Slope-intercept form','Slope formula','Standard form','Point-slope form'],ans:f[1],
+   hint:'Look for what it\'s solving for. Does it start with y =, m =, or have a total on the right?',why:f[0]+' is <b>'+f[1]+'</b>.'};}
+ var c=pick(CTX),sol=solutions(c),p=shuffle(sol).slice(0,2);if(p.length<2)p=[[0,yint(c)],[xint(c),0]];
+ if(p[0][0]>p[1][0])p=[p[1],p[0]];var dy=p[1][1]-p[0][1],dx=p[1][0]-p[0][0];
+ return {type:'num',html:'Find the slope between ('+p[0][0]+', '+p[0][1]+') and ('+p[1][0]+', '+p[1][1]+').',ans:dy/dx,ph:'m = ?',
+  hint:'m = (y<sub>2</sub> − y<sub>1</sub>) / (x<sub>2</sub> − x<sub>1</sub>). Y\'s on top.',why:'m = ('+p[1][1]+' − '+p[0][1]+') / ('+p[1][0]+' − '+p[0][0]+') = '+dy+'/'+dx+' = '+frac(dy,dx)+'.'};}
+
+// ---------- graph workbench ----------
+function graphTask(c,area,onDone){area.innerHTML='';var stage=0,sx=0,sy=0,pts=[],miss=0;
+ area.appendChild(el('div','q',(c.s?c.s+'<br>':'')+'<span class="eq">'+eqStr(c)+'</span>'));
+ var info=el('div','small','');var box=el('div');var g=el('div','gwrap');var fb=el('div','fb');
+ area.appendChild(box);area.appendChild(g);area.appendChild(info);area.appendChild(fb);
+ function draw(){var S=30,O=50,svg='<svg viewBox="0 0 380 385" xmlns="http://www.w3.org/2000/svg">';
+  for(var i=0;i<=10;i++){svg+='<line x1="'+(O+i*S)+'" y1="'+(30)+'" x2="'+(O+i*S)+'" y2="330" stroke="#e7e2d4"/><line x1="'+O+'" y1="'+(30+i*S)+'" x2="'+(O+300)+'" y2="'+(30+i*S)+'" stroke="#e7e2d4"/>';}
+  svg+='<line x1="'+O+'" y1="330" x2="'+(O+305)+'" y2="330" stroke="#444" stroke-width="2"/><line x1="'+O+'" y1="330" x2="'+O+'" y2="25" stroke="#444" stroke-width="2"/>';
+  if(sx)for(i=0;i<=10;i++)svg+='<text x="'+(O+i*S)+'" y="347" font-size="11" text-anchor="middle" fill="#333">'+i*sx+'</text>';
+  if(sy)for(i=1;i<=10;i++)svg+='<text x="'+(O-6)+'" y="'+(334-i*S)+'" font-size="11" text-anchor="end" fill="#333">'+i*sy+'</text>';
+  svg+='<text x="'+(O+150)+'" y="372" font-size="13" text-anchor="middle" fill="#142030" font-weight="700">'+c.x+' ('+c.xn+')</text>';
+  svg+='<text x="14" y="180" font-size="13" text-anchor="middle" fill="#142030" font-weight="700" transform="rotate(-90 14 180)">'+c.y+' ('+c.yn+')</text>';
+  if(pts.length===2)svg+='<line x1="'+(O+pts[0][0]/sx*S)+'" y1="'+(330-pts[0][1]/sy*S)+'" x2="'+(O+pts[1][0]/sx*S)+'" y2="'+(330-pts[1][1]/sy*S)+'" stroke="#2f6fb5" stroke-width="3" stroke-linecap="round"/>';
+  pts.forEach(function(p){svg+='<circle cx="'+(O+p[0]/sx*S)+'" cy="'+(330-p[1]/sy*S)+'" r="6" fill="#2f6fb5" stroke="#fff" stroke-width="2"/>';});
+  svg+='</svg>';g.innerHTML=svg;
+  if(stage===2){var s=g.querySelector('svg');s.style.cursor='crosshair';s.onclick=function(e){var r=s.getBoundingClientRect(),k=380/r.width,X=(e.clientX-r.left)*k,Y=(e.clientY-r.top)*k;
+   var gi=Math.round((X-O)/S),gj=Math.round((330-Y)/S);if(gi<0||gi>10||gj<0||gj>10)return;tap(gi*sx,gj*sy);};}}
+ function scaleStep(ax){var n=ax==='x'?xint(c):yint(c),name=ax==='x'?c.x+' (across)':c.y+' (up)';
+  box.innerHTML='';box.appendChild(el('div','q','Step '+(ax==='x'?1:2)+': Pick the numbering for the <b>'+name+'</b> axis. Its intercept is '+n+'.'));
+  var os=shuffle(scaleOpts(n)),wrap=el('div','opts scale-opts');box.appendChild(wrap);
+  os.forEach(function(o){var b=el('button','opt',o.t);b.onclick=function(){if(o.ok){b.classList.add('right');Array.prototype.forEach.call(wrap.children,function(x){x.disabled=true;});
+    fb.className='fb show ok';fb.innerHTML='✅ Counting by '+o.s+'. Every gap is the same.';if(ax==='x'){sx=o.s;draw();setTimeout(function(){scaleStep('y');},700);}else{sy=o.s;stage=2;draw();plotStep();}}
+   else{miss++;b.classList.add('wrong');b.disabled=true;fb.className='fb show hint';fb.innerHTML='💡 '+o.why;}};wrap.appendChild(b);});}
+ function plotStep(){box.innerHTML='';box.appendChild(el('div','q','Step 3: Tap the grid to plot <b>two</b> points that make the equation true. (The intercepts are easiest.)'));info.textContent='Tap where grid lines cross.';}
+ function tap(x,y){if(pts.length>=2)return;if(pts.some(function(p){return p[0]===x&&p[1]===y;}))return;
+  if(c.A*x+c.B*y===c.C){pts.push([x,y]);fb.className='fb show ok';fb.innerHTML='✅ ('+x+', '+y+') works: '+c.A+'('+x+') + '+c.B+'('+y+') = '+c.C+'.';draw();
+   if(pts.length===2){stage=3;info.textContent='';fb.innerHTML+='<br>Two points make a <b>straight</b> line. Draw it with a ruler, not freehand.';if(miss<2)addStar(miss===0?2:1);if(onDone)onDone(true,miss);}}
+  else{miss++;fb.className='fb show hint';fb.innerHTML='💡 ('+x+', '+y+') gives '+c.A+'('+x+') + '+c.B+'('+y+') = '+(c.A*x+c.B*y)+', not '+c.C+'. Try an intercept: (0, '+yint(c)+') or ('+xint(c)+', 0).';}}
+ draw();scaleStep('x');}
+
+// ---------- tabs ----------
+var nav=document.getElementById('tabs'),secs=document.querySelectorAll('main section');
+Array.prototype.forEach.call(secs,function(s,i){var b=el('button',null,s.getAttribute('data-tab'));b.onclick=function(){show(i);};nav.appendChild(b);});
+function show(i){Array.prototype.forEach.call(secs,function(s,j){s.classList.toggle('on',i===j);nav.children[j].classList.toggle('on',i===j);});store('ll_tab',String(i));window.scrollTo(0,0);}
+
+practice('p-table','Practice: fill in the missing value',genTable);
+practice('p-equation','Practice: pick the equation',genEquation);
+practice('p-solve','Practice: intercepts and slope',genSolve);
+practice('p-formulas','Practice: formulas',genFormula);
+(function(){var box=document.getElementById('p-graph');box.innerHTML='';box.appendChild(el('h3',null,'Graph workbench'));var area=el('div');box.appendChild(area);
+ var row=el('div','row'),n=el('button','btn','New equation →');row.appendChild(n);box.appendChild(row);
+ function load(){graphTask(pick(CTX.slice(1)),area);}n.onclick=load;load();})();
+
+// ---------- boss ----------
+(function(){var T=CTX[0],box=document.getElementById('p-boss'),i=0;
+ var Q=[
+  {type:'mc',html:'Step 1: Let w = jugs of water and t = cases of paper towels. Which equation fits?',opts:['40w + 16t = 2000','16w + 40t = 2000','16t = 40w','w + t = 2000'],ans:'40w + 16t = 2000',hint:'40 lb goes with jugs (w). The two weights add up to 2,000.',why:'40w + 16t = 2000. Use the problem\'s letters, w and t.'},
+  {type:'num',html:'Step 2: Fill in the table. If <b>w = 10</b>, what is t?<table class="t"><tr><th>w</th><th>t</th></tr><tr><td>10</td><td>?</td></tr></table>',ans:100,ph:'t = ?',hint:'40(10) = 400. What\'s left of 2,000? Divide by 16.',why:'400 + 16t = 2000 → 16t = 1600 → t = 100.'},
+  {type:'num',html:'Step 3: If <b>t = 50</b>, what is w?<table class="t"><tr><th>w</th><th>t</th></tr><tr><td>?</td><td>50</td></tr></table>',ans:30,ph:'w = ?',hint:'16(50) = 800. Subtract from 2,000, then divide by 40.',why:'40w + 800 = 2000 → 40w = 1200 → w = 30.'},
+  {type:'num',html:'Step 4: If <b>t = 0</b> (all water), what is w?',ans:50,ph:'w = ?',hint:'40w = 2000.',why:'40w = 2000 → w = 50. That\'s the w-intercept, (50, 0).'},
+  {type:'num',html:'Step 5: If <b>w = 0</b> (all paper towels), what is t?',ans:125,ph:'t = ?',hint:'16t = 2000.',why:'16t = 2000 → t = 125. That\'s the t-intercept, (0, 125).'},
+  {type:'num',html:'Step 6: Solve for t: t = mw + b. What is the slope m?',ans:-2.5,ph:'m = ?',hint:'16t = 2000 − 40w. Divide every term by 16.',why:'t = 125 − 2.5w, so m = −2.5 (or −5/2).'},
+  {graph:true}];
+ function bar(){var b=el('div','bossbar');for(var k=0;k<Q.length;k++)b.appendChild(el('i',k<i?'done':(k===i?'cur':'')));return b;}
+ function load(){box.innerHTML='';box.appendChild(el('h3',null,i<Q.length?'Step '+(i+1)+' of '+Q.length:'Boss defeated!'));box.appendChild(bar());var area=el('div');box.appendChild(area);
+  if(i>=Q.length){area.innerHTML='<p>🏆 You loaded the truck: equation, table, intercepts, slope, and a straight, evenly scaled graph. +5 ⭐</p>';addStar(5);var r=el('button','btn','Play again');r.onclick=function(){i=0;load();};area.appendChild(r);return;}
+  var row=el('div','row'),nx=el('button','btn','Next step →');nx.style.display='none';nx.onclick=function(){i++;load();};
+  function done(ok){if(ok)nx.style.display='';}
+  if(Q[i].graph){var gc={};for(var k in T)gc[k]=T[k];gc.s='Step 7: Graph it.';graphTask(gc,area,done);}else runQ(area,Q[i],done);
+  row.appendChild(nx);box.appendChild(row);}
+ load();})();
+
+// ---------- quiz ----------
+(function(){var box=document.getElementById('p-quiz'),qs,i,score;
+ function start(){qs=shuffle([genTable,genTable,genEquation,genSolve,genSolve,genSolve,genScale,genFormula,genFormula,genFormula]).map(function(f){return f();});i=0;score=0;load();}
+ function load(){box.innerHTML='';if(i>=qs.length){box.innerHTML='<h3>Done!</h3><div class="score" style="color:#F6BD45">'+score+' / 10</div><p>'+(score>=9?'Test-ready. 🏆':score>=7?'Close. Redo the tabs where you missed.':'Go back through the tabs, then try again.')+'</p>';addStar(score);var b=el('button','btn','Retake with new questions');b.onclick=start;box.appendChild(b);return;}
+  box.appendChild(el('h3',null,'Question '+(i+1)+' of 10'));var area=el('div');box.appendChild(area);var row=el('div','row'),nx=el('button','btn',i===9?'See score →':'Next →');nx.style.display='none';
+  runQ(area,qs[i],function(ok){if(ok)score++;nx.style.display='';},{oneTry:true,noStar:true});nx.onclick=function(){i++;load();};row.appendChild(nx);box.appendChild(row);}
+ start();})();
+
+document.getElementById('starCount').textContent=stars;
+var t0=parseInt(store('ll_tab')||'0',10);if(!(t0>=0&&t0<secs.length))t0=0;show(t0);
+document.getElementById('loading').style.display='none';document.getElementById('app').style.display='block';
+})();
+</script>
+</body>
+</html>
