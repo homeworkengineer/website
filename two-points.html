@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Points, One Line – Equation of a Line from Two Points | The Homework Engineer</title>
+<meta name="description" content="Free interactive Algebra 1 study page: write the equation of a line from two points using the slope formula and point-slope form, with guided step-by-step problems, solo practice, and a quick check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#142030;--navy2:#1d2d44;--gold:#F6BD45;--cream:#fbf6ea;--ink:#1b2430;--muted:#5d6b7c;--line:#e4dccb;--blue:#2f6fb5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-text-size-adjust:100%}
+header{background:var(--navy);color:#fff;padding:16px 16px 0;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:900px;margin:0 auto}
+h1{font-family:Fraunces,Georgia,serif;font-size:1.35rem;margin:0}h1 span{color:var(--gold)}
+.stars{background:var(--navy2);border:1px solid #33465f;border-radius:20px;padding:4px 12px;font-weight:700;white-space:nowrap}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0 10px;max-width:900px;margin:0 auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:transparent;color:#cfd8e3;border:1px solid #3a4d66;border-radius:18px;padding:7px 13px;font:600 .88rem Inter,sans-serif;cursor:pointer}
+nav button.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+main{max-width:900px;margin:0 auto;padding:16px 14px 60px}
+section{display:none}section.on{display:block}
+h2{font-family:Fraunces,Georgia,serif;font-size:1.5rem;margin:6px 0 10px;color:var(--navy)}
+h3{margin:18px 0 8px;font-size:1.05rem;color:var(--navy)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.watch{background:#fff4dc;border-left:5px solid var(--gold);padding:12px 14px;margin:12px 0}
+.watch b:first-child{display:block;margin-bottom:4px}.watch ul{margin:4px 0 0 18px;padding:0}.watch li{margin:4px 0}
+.eq{font:700 1.1rem "Courier New",monospace;background:#f4efe2;color:var(--ink);border-radius:8px;padding:6px 10px;display:inline-block;margin:3px 0}
+.steps{list-style:none;padding:0;margin:8px 0;counter-reset:s}
+.steps li{position:relative;padding:8px 10px 8px 44px;background:#fff;border:1px solid var(--line);border-radius:10px;margin:0 0 8px}
+.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.prac{background:var(--navy);color:#fff;border-radius:16px;padding:16px;margin:18px 0}
+.prac h3{color:var(--gold);margin-top:0}
+.q{font-size:1.06rem;font-weight:600;margin:6px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:#fff;color:var(--ink);border:2px solid transparent;border-radius:12px;padding:11px 13px;font:600 1rem "Courier New",monospace;cursor:pointer}
+.opt:disabled{cursor:default}.opt.right{border-color:#4bd17f;background:#e6f8ee}
+.opt.wrong{border-color:#ff7b6b;background:#fdeceb;color:#8a2a20;text-decoration:line-through}
+.num-in{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.num-in input{font:600 1.1rem Inter,sans-serif;padding:9px 12px;border-radius:10px;border:2px solid #3a4d66;width:140px}
+.num-in input.ok{border-color:#4bd17f}.num-in input.no{border-color:#ff7b6b}
+.fb{margin-top:12px;padding:10px 12px;border-radius:10px;display:none;font-size:.95rem}.fb.show{display:block}
+.fb.hint{background:#2b3d56;color:#ffe7ad}.fb.ok{background:#173d2a;color:#c9f5da}.fb.ex{background:#3d2a17;color:#ffe0bf}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:10px;padding:10px 16px;font:700 .95rem Inter,sans-serif;cursor:pointer}
+.small{font-size:.85rem;color:var(--muted)}.prac .small{color:#a9b6c6}
+.done-list{margin:8px 0;padding:0;list-style:none}
+.done-list li{font:600 .98rem "Courier New",monospace;color:#c9f5da;padding:3px 0}
+.gwrap{background:#fff;border-radius:12px;padding:6px;max-width:300px;margin-top:10px}
+.gwrap svg{width:100%;height:auto;display:block}
+.bar{display:flex;gap:6px;margin:6px 0 10px}.bar i{flex:1;height:8px;border-radius:4px;background:#3a4d66}
+.bar i.done{background:#4bd17f}.bar i.cur{background:var(--gold)}
+.score{font:800 2.4rem Fraunces,serif;color:var(--gold)}
+sub{font-size:.7em}
+#loading{max-width:520px;margin:40px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
+#err{display:none;background:#fdeceb;color:#8a2a20;border:1px solid #f3b7af;border-radius:10px;padding:12px;margin:12px;font-family:monospace;font-size:.85rem;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div id="err"></div>
+<div id="loading"><b>Loading Two Points, One Line…</b><p class="small">Stuck here? Open this link in Safari or Chrome (email and Files previews don't run the interactive parts).</p></div>
+<div id="app" style="display:none">
+<header>
+  <a href="/" style="display:block;max-width:900px;margin:0 auto 6px;color:#fff;opacity:.85;font-size:.85rem;text-decoration:none">← The Homework Engineer</a>
+  <div class="top"><h1>Two Points, <span>One Line</span></h1><div class="stars">⭐ <span id="starCount">0</span></div></div>
+  <nav id="tabs"></nav>
+</header>
+<main>
+
+<section data-tab="1 · Learn (5 min)">
+  <h2>Two points → one equation</h2>
+  <div class="card"><b>Built for a 25-minute session:</b> read this tab (5 min) → 4–5 walk-throughs (12 min) → 2 on your own (5 min) → quick check (3 min).</div>
+  <div class="card">
+    <b>Example:</b> the line through <b>(1, 3)</b> and <b>(3, 7)</b>
+    <ol class="steps">
+      <li><b>Slope.</b> m = (y<sub>2</sub> − y<sub>1</sub>) / (x<sub>2</sub> − x<sub>1</sub>) = (7 − 3) / (3 − 1) = 4/2 = <b>2</b></li>
+      <li><b>Plug into point-slope</b> with either point. Using (1, 3): <span class="eq">y − 3 = 2(x − 1)</span></li>
+      <li><b>Distribute:</b> <span class="eq">y − 3 = 2x − 2</span></li>
+      <li><b>Add 3 to both sides:</b> <span class="eq">y = 2x + 1</span></li>
+      <li><b>Check</b> with the other point (3, 7): 2(3) + 1 = 7 ✓</li>
+    </ol>
+  </div>
+  <div class="watch"><b>Watch out</b><ul>
+    <li>The little 1 and 2 go <b>low</b>: y<sub>1</sub>, not y¹. Writing them raised is a common slip; raised numbers mean "squared."</li>
+    <li>Use the <b>same point</b> for x<sub>1</sub> and y<sub>1</sub>. Don't mix the x from one point with the y from the other.</li>
+    <li>Distribute to <b>both</b> terms: 2(x − 1) is 2x − 2, not 2x − 1.</li>
+    <li>The point-slope form has <b>minus</b> signs: y − y<sub>1</sub> and x − x<sub>1</sub>.</li>
+  </ul></div>
+</section>
+
+<section data-tab="2 · Walk-through">
+  <h2>Walk-through: one step at a time</h2>
+  <p class="small">Each problem is broken into the same 4 steps. Aim for 4–5 problems.</p>
+  <div class="prac" id="p-walk"></div>
+</section>
+
+<section data-tab="3 · On your own">
+  <h2>On your own</h2>
+  <p class="small">No steps this time. Find m and b, then check with the other point.</p>
+  <div class="prac" id="p-own"></div>
+</section>
+
+<section data-tab="📝 Quick check">
+  <h2>📝 Quick check</h2>
+  <p>5 questions, one try each.</p>
+  <div class="prac" id="p-quiz"></div>
+</section>
+
+</main>
+</div>
+<script>
+(function(){
+var errBox=document.getElementById('err');
+window.onerror=function(m,s,l){errBox.style.display='block';errBox.textContent='Something broke: '+m+' (line '+l+'). Try opening in Safari or Chrome.';};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+var stars=parseInt(store('tp_stars')||'0',10)||0;
+function addStar(n){stars+=n;document.getElementById('starCount').textContent=stars;store('tp_stars',String(stars));}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t;}return a;}
+function f(n,d){d=d||1;if(d<0){n=-n;d=-d;}var g=gcd(n,d)||1;n/=g;d/=g;var s=n<0?'−':'';return d===1?s+Math.abs(n):s+Math.abs(n)+'/'+d;}
+function parseNum(s){s=String(s).trim().replace(/−/g,'-').replace(/\s+/g,'');var m=s.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+ if(m){var d=parseFloat(m[2]);return d?parseFloat(m[1])/d:null;}return /^-?\d*\.?\d+$/.test(s)?parseFloat(s):null;}
+function minus(v){return v<0?' + '+Math.abs(v):' − '+v;}
+function plus(v){return v<0?' − '+Math.abs(v):(v===0?'':' + '+v);}
+function mx(mn,md){var c=f(mn,md);return (c==='1'?'':c==='−1'?'−':c)+'x';}
+function yeq(p){return 'y = '+mx(p.mn,p.md)+(p.b===0?'':plus(p.b));}
+// slope as mn/md (md 1 or 2); points with whole-number coordinates
+function gen(){var sl=pick([[1,1],[2,1],[3,1],[-1,1],[-2,1],[2,1],[1,2],[-3,1]]),mn=sl[0],md=sl[1];
+ for(var t=0;t<200;t++){var b=1+Math.floor(Math.random()*6),x1=Math.floor(Math.random()*4)*md,dx=(1+Math.floor(Math.random()*2))*md,x2=x1+dx;
+  var y1=b+mn*x1/md,y2=b+mn*x2/md;if(y1>=0&&y2>=0&&y1<=12&&y2<=12)return {mn:mn,md:md,b:b,P:[x1,y1],Q:[x2,y2]};}
+ return {mn:2,md:1,b:1,P:[1,3],Q:[3,7]};}
+function pt(p){return '('+p[0]+', '+p[1]+')';}
+
+function numStep(box,html,ans,hint,why,cb,opt){opt=opt||{};var miss=0,done=false;var q=el('div','q',html);box.appendChild(q);
+ var w=el('div','num-in'),inp=el('input'),go=el('button','btn','Check'),er=el('span','small');inp.placeholder=opt.ph||'answer';inp.setAttribute('autocomplete','off');
+ w.appendChild(inp);w.appendChild(go);w.appendChild(er);box.appendChild(w);var fb=el('div','fb');box.appendChild(fb);
+ function check(){if(done)return;var v=parseNum(inp.value);if(v===null){er.textContent='Type a number like 3, -2, or 1/2';return;}er.textContent='';
+  if(Math.abs(v-ans)<1e-6){done=true;inp.className='ok';inp.disabled=go.disabled=true;fb.className='fb show ok';fb.innerHTML='✅ '+(opt.okMsg||why);if(!opt.noStar)addStar(miss===0?1:0);cb(true,w,fb,q);}
+  else{miss++;inp.className='no';if(opt.oneTry){done=true;inp.disabled=go.disabled=true;fb.className='fb show ex';fb.innerHTML='<b>Not quite.</b> '+why;cb(false);return;}
+   fb.className='fb show '+(miss===1?'hint':'ex');fb.innerHTML=miss===1?'💡 '+hint:'<b>Here\'s how:</b> '+why;}}
+ go.onclick=check;inp.onkeydown=function(e){if(e.key==='Enter')check();};inp.oninput=function(){inp.className='';er.textContent='';};setTimeout(function(){try{inp.focus({preventScroll:true});}catch(e){}},50);}
+function mcStep(box,html,opts,ans,hint,why,cb,opt){opt=opt||{};var miss=0;box.appendChild(el('div','q',html));var wrap=el('div','opts');box.appendChild(wrap);var fb=el('div','fb');box.appendChild(fb);
+ shuffle(opts).forEach(function(o){var b=el('button','opt',o);b.onclick=function(){if(o===ans){b.classList.add('right');lock();fb.className='fb show ok';fb.innerHTML='✅ '+why;if(!opt.noStar)addStar(miss===0?1:0);cb(true,wrap,fb);}
+  else{miss++;b.classList.add('wrong');b.disabled=true;if(opt.oneTry){lock();show();fb.className='fb show ex';fb.innerHTML='<b>Not quite.</b> '+why;cb(false);return;}fb.className='fb show '+(miss===1?'hint':'ex');fb.innerHTML=miss===1?'💡 '+hint:'<b>Here\'s how:</b> '+why;}};wrap.appendChild(b);});
+ function lock(){Array.prototype.forEach.call(wrap.children,function(x){x.disabled=true;});}function show(){Array.prototype.forEach.call(wrap.children,function(x){if(x.innerHTML===ans)x.classList.add('right');});}}
+
+function graph(p){var S=22,O=24,H=24+12*S,svg='<svg viewBox="0 0 '+(O+12*S+10)+' '+(H+22)+'" xmlns="http://www.w3.org/2000/svg">';
+ for(var i=0;i<=12;i++){svg+='<line x1="'+(O+i*S)+'" y1="24" x2="'+(O+i*S)+'" y2="'+H+'" stroke="#ece6d8"/><line x1="'+O+'" y1="'+(24+i*S)+'" x2="'+(O+12*S)+'" y2="'+(24+i*S)+'" stroke="#ece6d8"/>';
+  if(i%2===0&&i)svg+='<text x="'+(O+i*S)+'" y="'+(H+14)+'" font-size="10" text-anchor="middle" fill="#555">'+i+'</text><text x="'+(O-4)+'" y="'+(H-i*S+3)+'" font-size="10" text-anchor="end" fill="#555">'+i+'</text>';}
+ svg+='<line x1="'+O+'" y1="'+H+'" x2="'+(O+12*S)+'" y2="'+H+'" stroke="#444" stroke-width="1.5"/><line x1="'+O+'" y1="'+H+'" x2="'+O+'" y2="24" stroke="#444" stroke-width="1.5"/>';
+ function X(x){return O+x*S;}function Y(y){return H-y*S;}var m=p.mn/p.md,xa=0,xb=12;
+ svg+='<clipPath id="c"><rect x="'+O+'" y="24" width="'+(12*S)+'" height="'+(12*S)+'"/></clipPath><line clip-path="url(#c)" x1="'+X(xa)+'" y1="'+Y(p.b+m*xa)+'" x2="'+X(xb)+'" y2="'+Y(p.b+m*xb)+'" stroke="#2f6fb5" stroke-width="2.5"/>';
+ [p.P,p.Q].forEach(function(q){svg+='<circle cx="'+X(q[0])+'" cy="'+Y(q[1])+'" r="5" fill="#F6BD45" stroke="#142030" stroke-width="1.5"/>';});
+ return '<div class="gwrap">'+svg+'</svg></div>';}
+
+// ---- walk-through ----
+(function(){var box=document.getElementById('p-walk'),count=0;
+ function load(){box.innerHTML='';var p=gen(),A=p.P,B=p.Q,dy=B[1]-A[1],dx=B[0]-A[0],mstr=f(dy,dx),m=dy/dx;count++;
+  box.appendChild(el('h3',null,'Problem '+count+': '+pt(A)+' and '+pt(B)));var bar=el('div','bar');for(var i=0;i<4;i++)bar.appendChild(el('i',i===0?'cur':''));box.appendChild(bar);
+  var log=el('ul','done-list');box.appendChild(log);var area=el('div');box.appendChild(area);
+  function adv(n,line){bar.children[n].className='done';if(bar.children[n+1])bar.children[n+1].className='cur';log.appendChild(el('li',null,line));area.innerHTML='';}
+  function s1(){numStep(area,'Step 1 · Slope: m = (y<sub>2</sub> − y<sub>1</sub>) / (x<sub>2</sub> − x<sub>1</sub>) = ?',m,'Top: '+B[1]+' − '+A[1]+'. Bottom: '+B[0]+' − '+A[0]+'.','m = ('+B[1]+' − '+A[1]+') / ('+B[0]+' − '+A[0]+') = '+dy+'/'+dx+' = '+mstr+'.',function(){setTimeout(function(){adv(0,'m = '+mstr);s2();},900);},{ph:'m = ?'});}
+  function s2(){var right='y − '+A[1]+' = '+mstr+'(x − '+A[0]+')',o=[right,'y − '+A[0]+' = '+mstr+'(x − '+A[1]+')','y + '+A[1]+' = '+mstr+'(x + '+A[0]+')','y − '+B[1]+' = '+mstr+'(x − '+A[0]+')'];
+   o=o.filter(function(v,i){return o.indexOf(v)===i;});
+   mcStep(area,'Step 2 · Plug m and the point '+pt(A)+' into<br><span class="eq">y − y<sub>1</sub> = m(x − x<sub>1</sub>)</span>',o,right,'y<sub>1</sub> is the second number in '+pt(A)+', x<sub>1</sub> is the first. Both signs are minus.','x<sub>1</sub> = '+A[0]+', y<sub>1</sub> = '+A[1]+': '+right+'.',function(){setTimeout(function(){adv(1,right);s3();},900);});}
+  function s3(){var k=m*A[0];numStep(area,'Step 3 · Distribute: <span class="eq">'+mstr+'(x − '+A[0]+')</span><br>'+mstr+' × x is '+mx(dy,dx)+'. What is '+mstr+' × '+A[0]+'?',k,'Multiply '+mstr+' × '+A[0]+'. Watch the sign.',mstr+' × '+A[0]+' = '+f(dy*A[0],dx)+', so y − '+A[1]+' = '+mx(dy,dx)+minus(k)+'.',function(){setTimeout(function(){adv(2,'y − '+A[1]+' = '+mx(dy,dx)+minus(k));s4(k);},900);},{ph:'?'});}
+  function s4(k){numStep(area,'Step 4 · Add '+A[1]+' to both sides:<br><span class="eq">y = '+mx(dy,dx)+' + ?</span> <span class="small">(the ? can be negative)</span>',p.b,'Move the '+A[1]+' over: '+A[1]+minus(k)+' = ?',A[1]+minus(k)+' = '+p.b+', so '+yeq(p)+'.',function(){setTimeout(function(){adv(3,yeq(p));finish();},900);},{ph:'b = ?'});}
+  function finish(){var c=p.b+m*B[0];area.innerHTML='<div class="fb show ok">🏁 <b>'+yeq(p)+'</b><br>Check with '+pt(B)+': '+mstr+'('+B[0]+')'+plus(p.b)+' = '+c+' ✓</div>'+graph(p);addStar(2);
+   var r=el('div','row'),n=el('button','btn','Next problem →');n.onclick=load;r.appendChild(n);area.appendChild(r);}
+  s1();}
+ load();})();
+
+// ---- on your own ----
+(function(){var box=document.getElementById('p-own');
+ function load(){box.innerHTML='';var p=gen(),A=p.P,B=p.Q,dy=B[1]-A[1],dx=B[0]-A[0],m=dy/dx;
+  box.appendChild(el('h3',null,'Line through '+pt(A)+' and '+pt(B)));var area=el('div');box.appendChild(area);
+  numStep(area,'Slope m = ?',m,'(y<sub>2</sub> − y<sub>1</sub>) / (x<sub>2</sub> − x<sub>1</sub>)','m = ('+B[1]+' − '+A[1]+') / ('+B[0]+' − '+A[0]+') = '+f(dy,dx)+'.',function(){
+   numStep(area,'y-intercept b = ?',p.b,'Use y − '+A[1]+' = '+f(dy,dx)+'(x − '+A[0]+'), distribute, then add '+A[1]+'.','y − '+A[1]+' = '+f(dy,dx)+'(x − '+A[0]+') → '+yeq(p)+'.',function(){
+    area.appendChild(el('div','fb show ok','🏁 <b>'+yeq(p)+'</b>'));area.insertAdjacentHTML('beforeend',graph(p));var r=el('div','row'),n=el('button','btn','Next →');n.onclick=load;r.appendChild(n);area.appendChild(r);},{ph:'b = ?'});},{ph:'m = ?'});}
+ load();})();
+
+// ---- quick check ----
+(function(){var box=document.getElementById('p-quiz'),i,score,kinds;
+ function start(){i=0;score=0;kinds=shuffle(['m','b','eq','eq','m']);load();}
+ function load(){box.innerHTML='';if(i>=5){box.innerHTML='<h3>Done!</h3><div class="score">'+score+' / 5</div><p>'+(score===5?'Ready for class. 🏆':'Do two more walk-throughs, then retake.')+'</p>';addStar(score);var b=el('button','btn','Retake');b.onclick=start;box.appendChild(b);return;}
+  box.appendChild(el('h3',null,'Question '+(i+1)+' of 5'));var area=el('div');box.appendChild(area);var r=el('div','row'),n=el('button','btn',i===4?'See score →':'Next →');n.style.display='none';n.onclick=function(){i++;load();};
+  var p=gen(),A=p.P,B=p.Q,dy=B[1]-A[1],dx=B[0]-A[0],k=kinds[i],o={oneTry:true,noStar:true};function cb(ok){if(ok)score++;n.style.display='';}
+  if(k==='m')numStep(area,'Find the slope of the line through '+pt(A)+' and '+pt(B)+'.',dy/dx,'','m = '+dy+'/'+dx+' = '+f(dy,dx)+'.',cb,o);
+  else if(k==='b')numStep(area,'The line through '+pt(A)+' and '+pt(B)+' is y = '+mx(dy,dx)+' + b. What is b?',p.b,'','y − '+A[1]+' = '+f(dy,dx)+'(x − '+A[0]+') → '+yeq(p)+', so b = '+p.b+'.',cb,o);
+  else{var right=yeq(p),alt=[yeq({mn:-p.mn,md:p.md,b:p.b}),yeq({mn:p.mn,md:p.md,b:p.b?-p.b:2}),yeq({mn:p.md,md:Math.abs(p.mn),b:p.b}),yeq({mn:p.mn,md:p.md,b:p.b+1})];
+   var opts=[right];alt.forEach(function(a){if(opts.indexOf(a)<0&&opts.length<4)opts.push(a);});
+   mcStep(area,'Which equation goes through '+pt(A)+' and '+pt(B)+'?',opts,right,'','Slope '+f(dy,dx)+', then point-slope gives '+right+'. Check: both points work.',cb,o);}
+  r.appendChild(n);box.appendChild(r);}
+ start();})();
+
+var nav=document.getElementById('tabs'),secs=document.querySelectorAll('main section');
+Array.prototype.forEach.call(secs,function(s,j){var b=el('button',null,s.getAttribute('data-tab'));b.onclick=function(){show(j);};nav.appendChild(b);});
+function show(j){Array.prototype.forEach.call(secs,function(s,k){s.classList.toggle('on',j===k);nav.children[k].classList.toggle('on',j===k);});window.scrollTo(0,0);}
+document.getElementById('starCount').textContent=stars;show(0);
+document.getElementById('loading').style.display='none';document.getElementById('app').style.display='block';
+})();
+</script>
+</body>
+</html>
