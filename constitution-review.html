@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constitution Test Review – Night-Before Civics Review | The Homework Engineer</title>
+<meta name="description" content="Free interactive 8th grade Constitution test review: the classic mix-ups, the Preamble and 7 Articles, who can serve, federalism, amendments, checks and balances, the South Carolina delegation, an amendment boss level, and a test-day quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#142030;--navy2:#1d2d44;--gold:#F6BD45;--cream:#fbf6ea;--ink:#1b2430;--muted:#5d6b7c;--good:#1f8a4c;--bad:#c0392b;--line:#e4dccb;--blue:#2f6fb5;--red:#b84a3a;--green:#2f8a5b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-text-size-adjust:100%}
+header{background:var(--navy);color:#fff;padding:16px 16px 0;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:900px;margin:0 auto}
+h1{font-family:Fraunces,Georgia,serif;font-size:1.35rem;margin:0;letter-spacing:.2px}
+h1 span{color:var(--gold)}
+.stars{background:var(--navy2);border:1px solid #33465f;border-radius:20px;padding:4px 12px;font-weight:700;white-space:nowrap}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0 10px;max-width:900px;margin:0 auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:transparent;color:#cfd8e3;border:1px solid #3a4d66;border-radius:18px;padding:7px 13px;font:600 .88rem Inter,sans-serif;cursor:pointer}
+nav button.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+main{max-width:900px;margin:0 auto;padding:16px 14px 60px}
+section{display:none}section.on{display:block}
+h2{font-family:Fraunces,Georgia,serif;font-size:1.5rem;margin:6px 0 10px;color:var(--navy)}
+h3{margin:18px 0 8px;font-size:1.05rem;color:var(--navy)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.watch{background:#fff4dc;border-left:5px solid var(--gold);border-radius:10px;padding:12px 14px;margin:12px 0}
+.watch b:first-child{display:block;margin-bottom:4px}
+.watch ul{margin:4px 0 0 18px;padding:0}.watch li{margin:4px 0}
+.grid{display:grid;gap:10px}
+@media(min-width:640px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:2px 8px;border-radius:10px;color:#fff}
+.leg{background:var(--blue)}.exe{background:var(--red)}.jud{background:var(--green)}
+.branch{border-top:6px solid}.branch.l{border-color:var(--blue)}.branch.e{border-color:var(--red)}.branch.j{border-color:var(--green)}
+.branch ul{margin:6px 0 0 18px;padding:0}.branch li{margin:3px 0}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.4px}
+.art{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.art:last-child{border-bottom:0}
+.num{flex:0 0 46px;height:46px;border-radius:12px;background:var(--navy);color:var(--gold);font:800 1.1rem Fraunces,serif;display:flex;align-items:center;justify-content:center}
+.art .more{display:none;color:var(--muted);font-size:.92rem;margin-top:4px}
+.art.open .more{display:block}
+.mn{font-weight:700;color:var(--navy)}.mn u{color:#b8860b;text-decoration:none;font-size:1.15em}
+.flow{list-style:none;padding:0;margin:0;counter-reset:s}
+.flow li{position:relative;padding:10px 12px 10px 50px;background:#fff;border:1px solid var(--line);border-radius:12px;margin:0 0 18px}
+.flow li:before{counter-increment:s;content:counter(s);position:absolute;left:10px;top:9px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;display:flex;align-items:center;justify-content:center}
+.flow li:not(:last-child):after{content:"▼";position:absolute;left:50%;bottom:-17px;color:#c9b98f;font-size:.8rem}
+.fork{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:.88rem}
+.fork div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.prac{background:var(--navy);color:#fff;border-radius:16px;padding:16px;margin:18px 0}
+.prac h3{color:var(--gold);margin-top:0}
+.q{font-size:1.06rem;font-weight:600;margin:6px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:#fff;color:var(--ink);border:2px solid transparent;border-radius:12px;padding:11px 13px;font:500 .98rem Inter,sans-serif;cursor:pointer}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#4bd17f;background:#e6f8ee}
+.opt.wrong{border-color:#ff7b6b;background:#fdeceb;color:#8a2a20;text-decoration:line-through}
+.fb{margin-top:12px;padding:10px 12px;border-radius:10px;display:none;font-size:.95rem}
+.fb.show{display:block}
+.fb.hint{background:#2b3d56;color:#ffe7ad}
+.fb.ok{background:#173d2a;color:#c9f5da}
+.fb.ex{background:#3d2a17;color:#ffe0bf}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:10px;padding:10px 16px;font:700 .95rem Inter,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn.dark{background:var(--navy);color:#fff}
+.small{font-size:.85rem;color:var(--muted)}
+.prac .small{color:#a9b6c6}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:600 .92rem Inter,sans-serif;cursor:pointer;text-align:left;color:var(--ink)}
+.chip.done{background:#e6f8ee;border-color:#4bd17f;color:#1c5c37;cursor:default}
+.chip.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.placed{list-style:none;padding:0;margin:10px 0;counter-reset:p}
+.placed li{background:#e6f8ee;border:1px solid #9fdcb8;border-radius:10px;padding:8px 10px 8px 40px;margin:6px 0;position:relative}
+.placed li:before{counter-increment:p;content:counter(p);position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--good);color:#fff;font-size:.8rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+.meter{height:14px;background:#e8e2d3;border-radius:8px;overflow:hidden;position:relative;margin:4px 0 2px}
+.meter i{display:block;height:100%;background:var(--blue)}
+.meter b{position:absolute;top:-3px;width:3px;height:20px;background:var(--bad)}
+.score{font:800 2.4rem Fraunces,serif;color:var(--navy)}
+#loading{max-width:520px;margin:40px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
+#err{display:none;background:#fdeceb;color:#8a2a20;border:1px solid #f3b7af;border-radius:10px;padding:12px;margin:12px;font-family:monospace;font-size:.85rem;white-space:pre-wrap}
+.preamble{font-family:Fraunces,Georgia,serif;font-size:1.02rem;line-height:1.6;color:#2b2b2b}
+.preamble mark{background:#ffe9a8;padding:0 2px;border-radius:3px}
+.cer b{color:var(--navy)}
+.ladder{display:grid;gap:8px}
+.rung{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+.rung .big{font:800 1.5rem Fraunces,serif;color:var(--navy);text-align:center}
+.rung.hot{border:2px solid var(--gold);background:#fffaf0}
+.req td:first-child{font-weight:700}
+.goal{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.goal:last-child{border-bottom:0}
+.goal .e{font-size:1.4rem;width:34px;text-align:center}
+.mix{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;font-size:.92rem}
+.mix div{border-radius:10px;padding:8px 10px}
+.mix .no{background:#fdeceb;color:#8a2a20}.mix .yes{background:#e6f8ee;color:#1c5c37}
+.stage{background:#fff;color:var(--ink);border-radius:12px;padding:12px;margin:10px 0}
+.stage.dim{opacity:.45}
+.stage .meter{height:22px}
+.stage .meter b{height:28px;top:-3px}
+.lbl{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+.yn{display:flex;gap:8px;margin-top:8px}
+.yn .btn{flex:1}
+.res{margin-top:8px;font-weight:600}
+.res.ok{color:var(--good)}.res.bad{color:var(--bad)}
+.battle td:first-child{width:28%}
+.hero{border-radius:12px;padding:12px;color:#fff;margin:10px 0}
+.hero.l{background:var(--blue)}.hero.e{background:var(--red)}.hero.j{background:var(--green)}
+.hero h3{color:#fff;margin:0 0 6px}
+.hero ul{margin:4px 0 0 18px;padding:0}.hero li{margin:3px 0}
+</style>
+</head>
+<body>
+<div id="err"></div>
+<div id="loading"><b>Loading Constitution Test Review…</b><p class="small">Stuck here? Open this link in Safari or Chrome (email and Files previews don't run the interactive parts).</p></div>
+
+<div id="app" style="display:none">
+<header>
+  <a href="/" style="display:block;max-width:900px;margin:0 auto 6px;color:#fff;opacity:.85;font-size:.85rem;text-decoration:none">← The Homework Engineer</a>
+  <div class="top"><h1>Constitution <span>Test Review</span></h1><div class="stars">⭐ <span id="starCount">0</span></div></div>
+  <nav id="tabs"></nav>
+</header>
+<main>
+
+<!-- FIX-IT -->
+<section id="fix">
+  <h2>Fix-It: 6 classic mix-ups</h2>
+  <p>These are the spots where 8th graders most often lose points on a Constitution test. Nail these first and you'll pick up easy points.</p>
+  <div class="card">
+    <h3 style="margin-top:0">1. Federalism is a <u>division</u>, not a separation</h3>
+    <div class="mix"><div class="no">❌ "Federalism is the <b>separation</b> of power between national and state"</div><div class="yes">✅ Federalism is the <b>division</b> of power between national and state governments</div></div>
+    <p class="small" style="margin-bottom:0">Picture it: federalism cuts power <b>up and down</b> (national ↕ states). Separation of powers cuts it <b>side to side</b> (Congress ↔ President ↔ Courts).</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">2. An amendment needs 2/3 of Congress — not "all"</h3>
+    <div class="mix"><div class="no">❌ "<b>all</b> of Congress must support it"</div><div class="yes">✅ <b>2/3</b> of both the House and Senate, then <b>3/4</b> of the states</div></div>
+    <p class="small" style="margin-bottom:0">Nothing in the Constitution needs <i>every</i> vote. The hardest thing is ratifying an amendment: 3/4 of states (38 of 50). The Boss Level drills this.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">3. 4th = searches, 8th = punishments</h3>
+    <div class="mix"><div class="no">❌ Mixing up which one covers searches</div><div class="yes">✅ <b>4th</b> guards against illegal searches · <b>8th</b> bans cruel and unusual punishment</div></div>
+    <p class="small" style="margin-bottom:0">Trick: police search the <b>4 walls</b> of your house (4th). The 8th comes <i>after</i> a trial, when a punishment is handed out.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">4. The Anti-Federalists feared a strong government</h3>
+    <div class="mix"><div class="no">❌ "The <b>US Founding Fathers</b> wanted to limit the power of government"</div><div class="yes">✅ The <b>Anti-Federalists</b> wanted to limit it — they feared it was too strong</div></div>
+    <p class="small" style="margin-bottom:0">Federal-ists liked the strong federal government. <b>Anti</b>-Federalists were <b>against</b> it and demanded the Bill of Rights.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">5. Which Article holds what</h3>
+    <div class="mix"><div class="no">❌ Elastic clause in Article III; Congress's age rules under Article II</div><div class="yes">✅ <b>Article I</b> has Congress, its age rules, AND the elastic clause. Article II = President. Article III = courts.</div></div>
+    <p class="small" style="margin-bottom:0">If it's about Congress, it's Article I — that's the longest article.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">6. Say (and spell) the exact words</h3>
+    <table>
+      <tr><th>Test word</th><th>Remember</th></tr>
+      <tr><td><b>Judicial review</b> — the Supreme Court's biggest power</td><td>From Marbury v. Madison</td></tr>
+      <tr><td><b>Judiciary Act</b> of 1789 — created the court system</td><td>Passed by Congress</td></tr>
+      <tr><td><b>Homeland Security</b></td><td>One of the 15 departments</td></tr>
+      <tr><td><b>Cabinet</b> · <b>Presidential Mansion</b> · Marbury v. <b>Madison</b></td><td>Spelling counts</td></tr>
+      <tr><td><b>Bicameral</b> = two <b>houses</b> (chambers)</td><td>Bi = two</td></tr>
+    </table>
+  </div>
+  <div class="prac" id="pr-fix"></div>
+</section>
+
+<!-- ARTICLES -->
+<section id="articles">
+  <h2>The Preamble &amp; the 7 Articles</h2>
+  <div class="card">
+    <h3 style="margin-top:0">The Preamble = the introduction. It lists 6 goals.</h3>
+    <p class="preamble">"We the People of the United States, in Order to <mark>form a more perfect Union</mark>, <mark>establish Justice</mark>, <mark>insure domestic Tranquility</mark>, <mark>provide for the common defence</mark>, <mark>promote the general Welfare</mark>, and <mark>secure the Blessings of Liberty</mark> to ourselves and our Posterity, do ordain and establish this Constitution for the United States of America."</p>
+    <div class="goal"><span class="e">🤝</span><div><b>More perfect Union</b> — states work together better than under the Articles of Confederation</div></div>
+    <div class="goal"><span class="e">⚖️</span><div><b>Establish Justice</b> — fair laws and courts</div></div>
+    <div class="goal"><span class="e">🕊️</span><div><b>Domestic Tranquility</b> — peace at home</div></div>
+    <div class="goal"><span class="e">🛡️</span><div><b>Common defence</b> — protect the country (an army)</div></div>
+    <div class="goal"><span class="e">🏥</span><div><b>General Welfare</b> — the well-being of everyone</div></div>
+    <div class="goal"><span class="e">🗽</span><div><b>Blessings of Liberty</b> — freedom for us and our "posterity" (future generations)</div></div>
+    <p class="small">Edmund Randolph of Virginia suggested adding a preamble to explain the purpose. "We the People" means the power comes from the people.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">The 7 Articles — tap one to open it</h3>
+    <p class="mn">Trick: <u>L</u>arge <u>E</u>lephants <u>J</u>ump, <u>S</u>tates <u>A</u>mend, <u>S</u>upreme <u>R</u>ules</p>
+    <div id="artList"></div>
+  </div>
+  <div class="watch"><b>⚠️ Watch out</b>
+    <ul>
+      <li>Requirements for the House and Senate and the <b>elastic clause</b> are all in <b>Article I</b>, not II or III.</li>
+      <li>The President's age (35+) and 4-year term belong to <b>Article II</b>, not the Preamble.</li>
+      <li>Elastic <b>clause</b> (not "elastic laws") = the "necessary and proper" clause. It lets Congress make laws needed to carry out its listed powers, like declaring war and collecting taxes.</li>
+    </ul></div>
+  <div class="prac" id="pr-articles"></div>
+</section>
+
+<!-- WHO SERVES -->
+<section id="serve">
+  <h2>Who can serve? Ages, terms, numbers</h2>
+  <div class="card">
+    <table class="req">
+      <tr><th></th><th>Min. age</th><th>Citizen</th><th>Term</th><th>How many</th></tr>
+      <tr><td><span class="tag leg">House</span></td><td>25</td><td>7 years</td><td>2 years</td><td>435</td></tr>
+      <tr><td><span class="tag leg">Senate</span></td><td>30</td><td>9 years</td><td>6 years</td><td>100 (2 per state)</td></tr>
+      <tr><td><span class="tag exe">President</span></td><td>35</td><td>Born a citizen + lived here 14 years</td><td>4 years, max 2 terms (22nd Amend.)</td><td>1</td></tr>
+      <tr><td><span class="tag jud">Justices</span></td><td>none listed</td><td>none listed</td><td>Life</td><td>9 (started with 6)</td></tr>
+    </table>
+    <p class="small">Pattern: <b>25 → 30 → 35</b> going up the ladder. Terms: <b>2 → 6 → 4</b>. Total Congress = 435 + 100 = <b>535</b>.</p>
+  </div>
+  <div class="grid g3">
+    <div class="card branch l"><span class="tag leg">Article I · Legislative</span><ul><li>Makes laws</li><li>Bicameral: House + Senate</li><li>Originally 1 rep per 30,000 people</li><li>House = fair to <b>people</b>; Senate = fair to <b>states</b></li></ul></div>
+    <div class="card branch e"><span class="tag exe">Article II · Executive</span><ul><li>Enforces (carries out) laws</li><li>President, Vice President, Cabinet</li><li>Cabinet: 4 at first → 15 today (Defense, Homeland Security, Veterans Affairs…)</li><li>White House, first called the Presidential Mansion</li></ul></div>
+    <div class="card branch j"><span class="tag jud">Article III · Judicial</span><ul><li>Interprets laws</li><li>Judiciary Act of 1789 set up the courts</li><li>President nominates, Senate approves</li><li>Judicial review — from Marbury v. Madison (1803)</li></ul></div>
+  </div>
+  <div class="watch"><b>⚠️ Watch out</b><ul><li>Washington stepped down after 2 terms by choice. It only became a rule with the <b>22nd Amendment</b>, after FDR won 4 elections.</li><li>Senate = <b>6</b>-year terms, House = <b>2</b>. Easy to flip.</li></ul></div>
+  <div class="prac" id="pr-serve"></div>
+</section>
+
+<!-- FEDERALISM -->
+<section id="fed">
+  <h2>Federalism: national vs. state</h2>
+  <div class="card">
+    <svg viewBox="0 0 520 190" width="100%" role="img" aria-label="Federalism divides power up and down; separation of powers splits it side to side">
+      <text x="10" y="18" font-weight="700" font-size="14" fill="#142030">FEDERALISM = divided UP and DOWN</text>
+      <rect x="10" y="28" width="230" height="34" rx="8" fill="#142030"/><text x="125" y="50" text-anchor="middle" fill="#F6BD45" font-weight="700" font-size="13">National government</text>
+      <text x="125" y="80" text-anchor="middle" font-size="20" fill="#b8860b">↕</text>
+      <rect x="10" y="90" width="230" height="34" rx="8" fill="#5d6b7c"/><text x="125" y="112" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">State governments</text>
+      <text x="270" y="18" font-weight="700" font-size="14" fill="#142030">SEPARATION OF POWERS = side to side</text>
+      <rect x="270" y="28" width="74" height="96" rx="8" fill="#2f6fb5"/><text x="307" y="80" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Congress</text>
+      <rect x="352" y="28" width="74" height="96" rx="8" fill="#b84a3a"/><text x="389" y="80" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">President</text>
+      <rect x="434" y="28" width="74" height="96" rx="8" fill="#2f8a5b"/><text x="471" y="80" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Courts</text>
+      <text x="10" y="160" font-size="13" fill="#1b2430">Federalism: "division of power between national and state governments"</text>
+      <text x="10" y="180" font-size="13" fill="#1b2430">Separation of powers: power split among the 3 branches</text>
+    </svg>
+  </div>
+  <div class="grid g3">
+    <div class="card"><b>National only</b><ul style="margin:6px 0 0 18px;padding:0"><li>Declare war</li><li>Print money</li><li>Keep an army and navy</li><li>Make treaties</li><li>Run the post office</li></ul></div>
+    <div class="card"><b>States only</b><ul style="margin:6px 0 0 18px;padding:0"><li>Run public schools</li><li>Run elections</li><li>Driver's &amp; marriage licenses</li><li>Build local roads</li><li>Set up city and county governments</li></ul></div>
+    <div class="card"><b>Both (shared)</b><ul style="margin:6px 0 0 18px;padding:0"><li>Collect taxes</li><li>Borrow money</li><li>Set up courts</li><li>Make and enforce laws</li></ul></div>
+  </div>
+  <div class="card"><b>10th Amendment:</b> any power the Constitution doesn't give the national government belongs to <b>the states or the people</b>.</div>
+  <div class="watch"><b>⚠️ Watch out</b><ul><li>The most common slip: writing <b>separation</b> of power for federalism. The word is <b>division</b>.</li><li>"Taxes" are <b>shared</b> — you pay federal <i>and</i> state taxes. If a test asks for a state-only power, pick schools, elections, or licenses.</li></ul></div>
+  <div class="prac" id="pr-fed"></div>
+</section>
+
+<!-- AMENDMENTS -->
+<section id="amend">
+  <h2>Amendments</h2>
+  <div class="card">"Amend" means to make small changes to make something better. There are <b>27</b> amendments. The first 10 are the <b>Bill of Rights</b> (1791), added to win over the <b>Anti-Federalists</b>, who feared the national government was too strong.</div>
+  <div class="card">
+    <h3 style="margin-top:0">The ones on the test</h3>
+    <table>
+      <tr><td><b>1st</b></td><td>Free speech, religion, press, assembly</td></tr>
+      <tr><td><b>4th</b></td><td>No illegal (unreasonable) searches — the 4 walls of your house</td></tr>
+      <tr><td><b>8th</b></td><td>No cruel and unusual punishment</td></tr>
+      <tr><td><b>10th</b></td><td>Leftover powers go to the states or the people</td></tr>
+      <tr><td><b>13th</b></td><td>Ended slavery (1865)</td></tr>
+      <tr><td><b>14th</b></td><td>Citizenship for formerly enslaved people</td></tr>
+      <tr><td><b>15th</b></td><td>Voting rights for African-American men</td></tr>
+      <tr><td><b>17th</b></td><td>Senators elected directly by the people</td></tr>
+      <tr><td><b>19th</b></td><td>Women's right to vote (1920)</td></tr>
+      <tr><td><b>22nd</b></td><td>President limited to two terms</td></tr>
+      <tr><td><b>26th</b></td><td>Voting age set at 18</td></tr>
+      <tr><td><b>27th</b></td><td>Congress pay raises wait until after the next election</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">How to pass one (it's hard on purpose)</h3>
+    <ol class="flow">
+      <li><b>Propose:</b> 2/3 of the House <b>and</b> 2/3 of the Senate vote yes</li>
+      <li><b>Ratify:</b> 3/4 of the states approve (38 of 50)</li>
+    </ol>
+    <p class="small" style="margin:0">The President plays <b>no</b> role. Over 10,000 have been proposed; only 27 made it. (A second route — 3/4 of states calling a convention — has never been used.)</p>
+  </div>
+  <div class="watch"><b>⚠️ Watch out</b><ul><li>Common slips: saying <b>all</b> of Congress must agree, or mixing up the 4th and 8th. It's <b>2/3</b> of Congress, and searches are the <b>4th</b>.</li><li>Propose = <b>2/3</b> (Congress). Ratify = <b>3/4</b> (states). Fractions go up as you go.</li></ul></div>
+  <div class="prac" id="pr-amend"></div>
+</section>
+
+<!-- CHECKS -->
+<section id="checks">
+  <h2>Checks &amp; balances</h2>
+  <div class="card">A <b>check</b> is a way to limit someone's power. The founders built so many so the federal government couldn't become <b>too powerful</b>.</div>
+  <h3>The vote ladder — how big a "yes" do you need?</h3>
+  <div class="ladder">
+    <div class="rung"><div class="big">51%</div><div><b>Pass a bill</b> (simple majority in each house) · approve a Cabinet pick or justice (Senate)</div></div>
+    <div class="rung"><div class="big">2/3</div><div><b>Override a veto</b> (both houses) · <b>remove</b> an impeached President (Senate) · <b>propose</b> an amendment (both houses)</div></div>
+    <div class="rung hot"><div class="big">3/4</div><div><b>Ratify an amendment</b> — 3/4 of the <b>states</b>. The hardest of all.</div></div>
+    <div class="rung" style="opacity:.6"><div class="big">ALL?</div><div>Nothing in the Constitution needs every single vote.</div></div>
+  </div>
+  <h3>Branch Battle — powers and weaknesses</h3>
+  <div class="hero l"><h3>⚡ Legislative (Congress)</h3><ul><li><b>Powers:</b> make laws, declare war (only Congress), collect taxes, override vetoes, impeach and remove, approve appointments (Senate)</li><li><b>Weakness:</b> President can veto; Supreme Court can strike laws down</li><li><b>Team:</b> 435 representatives + 100 senators · <b>Lair:</b> the Capitol</li></ul></div>
+  <div class="hero e"><h3>⚡ Executive (President)</h3><ul><li><b>Powers:</b> enforce laws, veto bills, command the military, nominate judges and Cabinet</li><li><b>Weakness:</b> Congress can override a veto, impeach, and refuse to approve picks; Court can rule actions unconstitutional</li><li><b>Team:</b> VP + 15 Cabinet departments · <b>Lair:</b> the White House</li></ul></div>
+  <div class="hero j"><h3>⚡ Judicial (Supreme Court)</h3><ul><li><b>Powers:</b> judicial review — declare laws unconstitutional (Marbury v. Madison, 1803)</li><li><b>Weakness:</b> can't pick its own members (President nominates, Senate approves); judges can be impeached; can't enforce its own rulings</li><li><b>Team:</b> 9 justices · <b>Lair:</b> the Supreme Court building</li></ul></div>
+  <div class="watch"><b>⚠️ Watch out</b><ul><li><b>House impeaches</b> (charges) → <b>Senate</b> holds the trial and needs 2/3 to remove. 3 presidents have been impeached (Andrew Johnson, Bill Clinton, Donald Trump twice); none were removed.</li><li>The President commands the army, but <b>only Congress</b> can declare war.</li></ul></div>
+  <div class="prac" id="pr-checks"></div>
+</section>
+
+<!-- CONVENTION -->
+<section id="conv">
+  <h2>The Convention: South Carolina &amp; John Rutledge</h2>
+  <div class="card">
+    <h3 style="margin-top:0">South Carolina in 1787</h3>
+    <p style="margin:0">Large in area, medium in population: about 250,000 people, nearly half of them enslaved. Its delegates wanted:</p>
+    <ul>
+      <li><b>Representation:</b> a two-house legislature based on population — but only if <b>enslaved people were counted</b> (or wealth was counted too).</li>
+      <li><b>Slavery:</b> the <b>importation of enslaved people must continue</b>. They threatened that the southern states might stay out of the union over this.</li>
+      <li><b>Executive:</b> power in <b>one person</b>, who is easier to hold responsible.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Delegate spotlight: John Rutledge</h3>
+    <p style="margin:0">Studied law in London, then practiced in South Carolina. A moderate Patriot who served in the state legislature, the Continental Congress, as governor, and as a judge. Courteous and careful not to offend. He backed representation by <b>wealth and population</b>, and Congress with <b>two houses</b>. His argument: South Carolina has lots of unsettled western land, so its population will grow and it will gain power over time. He led the Committee of Detail, which wrote the first full draft, and later served on the first Supreme Court.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">How it turned out</h3>
+    <table>
+      <tr><td><b>Great Compromise</b></td><td>House by population + Senate with 2 per state</td></tr>
+      <tr><td><b>3/5 Compromise</b></td><td>3 of every 5 enslaved people counted for House seats and taxes</td></tr>
+      <tr><td><b>Slave trade</b></td><td>Congress couldn't ban importing enslaved people until 1808</td></tr>
+      <tr><td><b>Executive</b></td><td>One President — South Carolina got its way</td></tr>
+    </table>
+    <p class="small" style="margin-bottom:0">The 13th Amendment finally ended slavery in 1865.</p>
+  </div>
+  <div class="watch"><b>⚠️ Watch out</b><ul><li>Don't mix up the questions: the threat to stay out of the union was about the <b>slave trade</b>, not representation. For representation, say: two houses based on population, with enslaved people counted.</li><li>South Carolina's slavery position has two parts: count enslaved people in the population <b>and</b> keep importing enslaved people.</li></ul></div>
+  <div class="prac" id="pr-conv"></div>
+</section>
+
+<!-- BOSS -->
+<section id="boss">
+  <h2>👾 Boss Level: The Amendment Gauntlet</h2>
+  <div class="card">A new amendment has to survive <b>3 gates</b>. At each one, decide if it has enough votes. If it fails a gate, it's dead. No gate needs "all."
+    <div class="grid g3" style="margin-top:10px">
+      <div class="card" style="margin:0"><b>Gate 1 · House</b><br>2/3 of 435 = <b>290</b></div>
+      <div class="card" style="margin:0"><b>Gate 2 · Senate</b><br>2/3 of 100 → <b>67</b></div>
+      <div class="card" style="margin:0"><b>Gate 3 · States</b><br>3/4 of 50 → <b>38</b></div>
+    </div>
+  </div>
+  <div class="prac" id="bossBox"></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <h2>Test-day quiz</h2>
+  <p>10 mixed questions, one try each. Then check the ones you missed.</p>
+  <div class="prac" id="quizBox"></div>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+var errBox=document.getElementById('err');
+window.onerror=function(m,s,l){errBox.style.display='block';errBox.textContent='Something broke: '+m+' (line '+l+'). Try opening in Safari or Chrome.';};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+var SKEY='ctr_stars';
+var stars=parseInt(store(SKEY)||'0',10)||0;
+function addStar(n){stars+=n||1;document.getElementById('starCount').textContent=stars;store(SKEY,String(stars));}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function rint(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+
+// [question, correct, [wrongs], hint, why]
+var BANK={
+fix:[
+["The federal system (federalism) is the ___ of power between the national and state governments.","division",["separation","checks","veto"],"Up and down, not side to side.","Federalism = DIVISION between national and state. Separation of powers is the split among the 3 branches."],
+["Splitting power among Congress, the President, and the courts is called…","separation of powers",["federalism","the Bill of Rights","judicial review"],"Side to side.","Separation of powers = the 3 branches. Federalism = national vs. state."],
+["To propose an amendment, how much of Congress must support it?","2/3 of both the House and Senate",["All of Congress","A simple majority","3/4 of Congress"],"Not ALL — a fraction.","2/3 of both houses proposes it; then 3/4 of states ratify it."],
+["After Congress proposes an amendment, how many states must approve it?","3/4 (38 of 50)",["All 50","2/3","Half"],"38 out of 50.","3/4 of the states must ratify."],
+["Which amendment guards against illegal searches?","4th",["8th","1st","10th"],"The 4 walls of your house.","4th = searches. 8th = cruel and unusual punishment."],
+["Which amendment prevents cruel and unusual punishment?","8th",["4th","13th","1st"],"This one happens after a trial.","8th = punishments. 4th = searches."],
+["Who wanted to limit the power of the national government because they feared it was too strong?","The Anti-Federalists",["The Federalists","The Supreme Court","The President"],"'Anti' means against.","The Anti-Federalists feared a strong government and demanded a Bill of Rights."],
+["Who supported a stronger national government?","The Federalists",["The Anti-Federalists","King George III","The states only"],"Federal-ists liked the federal government.","Federalists (Hamilton, Madison, Jay) supported the Constitution."],
+["The elastic clause is found in…","Article I",["Article III","Article II","The Preamble"],"It's about what Congress can do.","Article I covers Congress, including the elastic (necessary and proper) clause."],
+["The Supreme Court's most important power is…","judicial review",["veto","impeachment","declaring war"],"Two words: judicial ___.","Judicial review: declaring a law unconstitutional. It came from Marbury v. Madison (1803)."],
+["What law did Congress pass to create the court system?","The Judiciary Act of 1789",["Marbury v. Madison","The Bill of Rights","The Elastic Clause"],"It's an Act named after judges.","The Judiciary Act of 1789."],
+["Bicameral means Congress has…","two houses (chambers)",["two Presidents","two parties","two capitals"],"Bi = two.","Two houses: the House of Representatives and the Senate."]
+],
+articles:[
+["What is the Preamble?","The introduction that states the Constitution's goals",["Article I","The first amendment","A list of state powers"],"It starts with 'We the People…'","It explains why the Constitution exists."],
+["Who suggested adding a preamble?","Edmund Randolph of Virginia",["George Washington","John Rutledge","Thomas Jefferson"],"He was from Virginia and later the first Attorney General.","Edmund Randolph."],
+["Which is one of the Preamble's goals?","Insure domestic tranquility",["Declare independence","Elect a king","End the Supreme Court"],"Peace at home.","Domestic tranquility = peace at home."],
+["'Provide for the common defence' means…","protect the country",["build roads","run schools","collect state taxes"],"Defence = defense.","Keep the country safe, like with an army."],
+["'Secure the Blessings of Liberty to ourselves and our Posterity' — posterity means…","future generations",["the past","the states","the President"],"Your kids and grandkids.","Freedom for us and for the people who come after us."],
+["'Promote the general Welfare' means…","help the well-being of all people",["give money only to states","help the army","protect the President"],"General = everyone.","The well-being of everyone."],
+["The first three words of the Constitution are…","We the People",["Congress shall make","All men are","In God we"],"Power comes from…","'We the People' — power comes from the people."],
+["The elastic clause lets Congress…","make laws 'necessary and proper' to carry out its powers",["veto the President","pick Supreme Court justices","change the Preamble"],"It stretches Congress's powers like a rubber band.","Also called the necessary and proper clause, in Article I."]
+],
+serve:[
+["Minimum age for the House of Representatives?","25",["30","35","18"],"Lowest of the three.","House 25, Senate 30, President 35."],
+["Minimum age for a senator?","30",["25","35","40"],"Middle of the ladder.","Senate = 30."],
+["Minimum age for President?","35",["30","40","25"],"Top of the ladder.","President = 35."],
+["How long is a House term?","2 years",["4 years","6 years","Life"],"The shortest one.","2 years, so the whole House is elected every 2 years."],
+["How long is a Senate term?","6 years",["2 years","4 years","8 years"],"The longest elected term.","6 years."],
+["How long do Supreme Court justices serve?","For life",["6 years","4 years","10 years"],"They don't run for election.","Life terms, so they don't worry about elections."],
+["How many people are in the House?","435",["100","535","365"],"Capped at this number.","435."],
+["How many senators does each state get?","2",["1","It depends on population","4"],"Equal for every state.","2 each → 100."],
+["Total members of Congress?","535",["435","100","635"],"House + Senate.","435 + 100 = 535."],
+["Originally the Constitution said one representative for every…","30,000 people",["10,000 people","100,000 people","1,000 people"],"A number in the tens of thousands.","1 per 30,000."],
+["The first Cabinet had 4 positions. How many today?","15",["4","9","27"],"More than 10.","15 departments today."],
+["Which department did the War and Navy departments merge into in 1949?","Defense",["Homeland Security","Veterans Affairs","State"],"It protects the country.","The Department of Defense."],
+["What was the White House originally called?","The Presidential Mansion",["The Capitol","The Executive Tower","Mount Vernon"],"It was renamed after being painted white.","Presidential Mansion — painted white after the British burned it in the War of 1812."],
+["How many justices did the Supreme Court start with?","6",["9","3","12"],"Fewer than today.","6 originally, 9 today."],
+["Which amendment limited the President to two terms?","22nd",["19th","13th","10th"],"Came after FDR's 4 elections.","22nd Amendment."],
+["Which branch includes the Cabinet?","Executive",["Legislative","Judicial","State"],"They advise the President.","President, VP, and Cabinet = executive."]
+],
+fed:[
+["The federal system is also called…","federalism",["democracy","separation of powers","monarchy"],"Federal → federal-ism.","Federalism."],
+["The 10th Amendment says powers not given to the national government go to…","the states or the people",["the President","Congress","the Supreme Court"],"Who's left?","Reserved powers: states or the people."],
+["Which level of government prints money?","National",["State","Both","County"],"One money for the whole country.","Only the national government prints money."],
+["Which level runs public schools?","State",["National","Both","The Supreme Court"],"Local things.","States run schools."]
+],
+amend:[
+["How many amendments does the Constitution have?","27",["10","22","30"],"More than 20.","27."],
+["The first 10 amendments are called…","the Bill of Rights",["the Preamble","the Articles","the Federalist Papers"],"A list of rights.","The Bill of Rights (1791)."],
+["What does 'amend' mean?","To make small changes to improve something",["To throw something out","To sign a law","To declare war"],"Think 'fix up.'","Small changes to make it better."],
+["What role does the President play in passing an amendment?","None",["Signs it","Can veto it","Picks the states"],"It's up to Congress and the states.","The President has no official role."],
+["How many amendments have passed since the Bill of Rights?","17",["27","10","100"],"27 minus 10.","27 − 10 = 17."],
+["Why was the Bill of Rights added?","To win over Anti-Federalists who feared a strong government",["To give the President more power","To end slavery","To create the Senate"],"Who demanded it?","Anti-Federalists wouldn't support the Constitution without it."]
+],
+checks:[
+["A check is…","an attempt to limit someone's power",["a payment","a kind of law","a type of court"],"Stopping someone, like in hockey.","Checks limit power."],
+["If the President doesn't like a bill, he or she can…","veto it",["impeach it","ratify it","amend it"],"The President's 'no.'","Veto."],
+["Who must approve the President's appointments?","The Senate",["The House","The Supreme Court","The voters"],"The smaller chamber.","The Senate."],
+["If a public official commits a crime, he or she can be…","impeached",["vetoed","ratified","amended"],"Formally charged by the House.","Impeached = charged. Then the Senate holds a trial."],
+["To remove a President, how much of the Senate must vote yes?","2/3",["All","51%","3/4"],"Same fraction as a veto override.","2/3 of the Senate (67)."],
+["How many presidents have been impeached?","3",["0","1","5"],"None were removed.","Andrew Johnson, Bill Clinton, Donald Trump (twice)."],
+["Only ___ can declare war.","Congress",["the President","the Supreme Court","the Cabinet"],"Article I.","Only Congress."],
+["To pass a bill, each house of Congress needs…","51% (a simple majority)",["2/3","all members","3/4"],"More than half.","Simple majority. 2/3 is for overriding a veto."],
+["Congress can override a veto with…","2/3 of both houses",["51% of the House","3/4 of the states","all of Congress"],"About 67%.","2/3 of both houses."],
+["Why so many checks and balances?","So the federal government doesn't become too powerful",["So laws pass faster","So the President rules alone","So states can leave"],"They had just escaped a king.","To prevent too much power in one place."],
+["Which house is more representative of the American people?","The House",["The Senate","The Supreme Court","The Cabinet"],"Based on population.","The House. The Senate is fairer to the states."],
+["Which can the Supreme Court do to Congress?","Declare a law unconstitutional",["Veto a bill","Impeach a senator","Declare war"],"Judicial review.","Judicial review."]
+],
+conv:[
+["What did South Carolina want for representation?","Two houses based on population, with enslaved people counted",["Every state equal, no matter what","One house with 1 vote per state","No Congress at all"],"Population — but who did they want counted?","Two houses by population, counting enslaved people (or wealth)."],
+["What did South Carolina refuse to give up?","The importation of enslaved people",["Having a Senate","Having a President","Printing its own money"],"This is the issue they'd leave the union over.","They wanted the slave trade to continue."],
+["What did South Carolina think about the executive?","Power should be in one person",["There should be 3 Presidents","There should be no executive","Congress should pick a council"],"One person feels more responsible.","A single executive — they got this."],
+["John Rutledge thought representation should be based on…","wealth and population",["equal votes per state","land area only","the number of farms"],"Two things.","Wealth and population."],
+["Why did Rutledge think South Carolina should support population-based seats even though it was small?","Its unsettled western land would fill with settlers and grow its population",["It had the most people","It had the most money","It had the most slaves in Congress"],"Think about the future.","More settlers → more people → more power later."],
+["The Great Compromise created…","a House by population and a Senate with 2 per state",["one house with equal votes","two houses both by population","a Congress with no Senate"],"One idea for each house.","House by population, Senate equal."],
+["The 3/5 Compromise said…","3 of every 5 enslaved people were counted for House seats and taxes",["3/5 of states must approve laws","slavery ended in 5 years","3/5 of Congress can declare war"],"About counting population.","Counted for both representation and taxes."],
+["What deal was made about importing enslaved people?","Congress couldn't ban it until 1808",["It was banned right away","It was allowed forever","Each President decided"],"About 20 years later.","It couldn't be banned until 1808."],
+["Which amendment ended slavery?","13th",["19th","22nd","10th"],"1865, after the Civil War.","13th Amendment."],
+["Before the Constitution, the U.S. was governed by…","the Articles of Confederation",["the Bill of Rights","the Declaration of Independence","the Preamble"],"Delegates decided to replace it.","The weak Articles of Confederation."]
+]};
+var NAMES={fix:'Fix-It',articles:'Preamble & Articles',serve:'Who Serves',fed:'Federalism',amend:'Amendments',checks:'Checks & Balances',conv:'The Convention'};
+
+// ---- Generators ----
+var ART=[
+["Creates Congress (House and Senate)",1],["Lists the age rules for senators and representatives",1],["Contains the elastic (necessary and proper) clause",1],["Gives Congress the power to declare war",1],["Gives Congress the power to collect taxes",1],
+["Sets up the President and Vice President",2],["Says the President must be at least 35",2],["Makes the President commander in chief",2],["Sets the President's 4-year term",2],
+["Creates the Supreme Court",3],["Says federal judges serve for life ('good behavior')",3],
+["Explains how states treat each other's laws and records",4],["Explains how new states join",4],
+["Explains how to amend the Constitution",5],
+["Says the Constitution is the supreme law of the land",6],
+["Says 9 of 13 states had to ratify the Constitution",7]];
+var ROMAN=['','I','II','III','IV','V','VI','VII'];
+function genArticle(){
+  var it=pick(ART),c=it[1];var w=shuffle([1,2,3,4,5,6,7].filter(function(n){return n!==c;})).slice(0,3);
+  if(c<=3&&w.indexOf(c===1?3:1)<0)w[0]=(c===1?3:1);
+  var why={1:'Article I = Legislative branch (Congress) — the longest article.',2:'Article II = Executive branch (the President).',3:'Article III = Judicial branch (the courts).',4:'Article IV = the States.',5:'Article V = Amending.',6:'Article VI = Supremacy.',7:'Article VII = Ratification.'}[c];
+  return ['Which Article? "'+it[0]+'"','Article '+ROMAN[c],w.map(function(n){return 'Article '+ROMAN[n];}),'Large Elephants Jump, States Amend, Supreme Rules — word #'+c+'?',why];
+}
+var POW=[["Declare war","National"],["Print money","National"],["Keep an army","National"],["Make treaties with other countries","National"],["Run the post office","National"],
+["Run public schools","State"],["Run elections","State"],["Issue driver's licenses","State"],["Issue marriage licenses","State"],["Set up city and county governments","State"],["Build local roads","State"],
+["Collect taxes","Both"],["Borrow money","Both"],["Set up courts","Both"],["Make and enforce laws","Both"]];
+function genPower(){
+  var it=pick(POW),c=it[1];var lab={National:'National government only',State:'State governments only',Both:'Both (shared)'};
+  var wr=['National','State','Both'].filter(function(x){return x!==c;}).map(function(x){return lab[x];});
+  var why={National:'Things the whole country does together belong to the national government.',State:'Local, everyday things belong to the states (10th Amendment).',Both:'This is a shared (concurrent) power — both levels do it.'}[c];
+  return ['Who has this power? "'+it[0]+'"',lab[c],wr,'Is it for the whole country, just local, or both?',why];
+}
+var AM=[[1,'Freedom of speech, religion, and the press'],[4,'Protection from illegal searches'],[8,'No cruel and unusual punishment'],[10,'Leftover powers go to the states or the people'],[13,'Ended slavery'],[14,'Citizenship for formerly enslaved people'],[15,'Voting rights for African-American men'],[17,'Senators elected directly by the people'],[19,'Women got the right to vote'],[22,'President limited to two terms'],[26,'Voting age set at 18'],[27,'Congress pay raises wait until after the next election']];
+var AMHINT={1:'The very first one.',4:'Police search the 4 walls of your house.',8:'Happens after a trial — not the search one.',10:'Last one in the Bill of Rights.',13:'Right after the Civil War, 1865.',14:'Comes right after the one that ended slavery.',15:'Voting — right after 14.',17:'Before it, state legislatures picked senators.',19:'1920.',22:'After FDR won 4 times.',26:'Age 18.',27:'The last one.'};
+function ord(n){return n+(n===1?'st':n===2?'nd':n===3?'rd':(n===22?'nd':'th'));}
+function genAmend(){
+  var it=pick(AM),c=it[0];var pool=AM.map(function(a){return a[0];}).filter(function(n){return n!==c;});
+  var w=shuffle(pool).slice(0,3);if(c===4&&w.indexOf(8)<0)w[0]=8;if(c===8&&w.indexOf(4)<0)w[0]=4;
+  return ['Which amendment? "'+it[1]+'"',ord(c),w.map(ord),AMHINT[c],'The '+ord(c)+' Amendment: '+it[1].toLowerCase()+'.'];
+}
+function genServe(){
+  var o=pick(['House','Senate','President']);var R={House:{age:25,cit:7},Senate:{age:30,cit:9},President:{age:35}}[o];
+  var fail=pick(['none','none','age','cit']);
+  var age,cit,born=true,res=14,txt;
+  age=fail==='age'?R.age-rint(1,4):R.age+rint(0,15);
+  if(o==='President'){
+    if(fail==='cit'){ if(Math.random()<.5){born=false;}else{res=rint(5,12);} } else {res=rint(14,40);}
+    if(!born)txt='was born in Canada, became a U.S. citizen at age 10, and has lived in the U.S. for '+(age-10)+' years';
+    else txt='was born a U.S. citizen and has lived in the U.S. for '+Math.min(res,age)+' years';
+  }else{
+    cit=fail==='cit'?R.cit-rint(1,4):R.cit+rint(0,20);
+    txt='has been a U.S. citizen for '+cit+' years';
+  }
+  var name=pick(['Jordan','Taylor','Morgan','Riley','Avery','Casey','Sam','Drew']);
+  var q=name+' is '+age+' years old and '+txt+'. Can '+name+' run for '+(o==='President'?'President':o==='House'?'the House':'the Senate')+'?';
+  var A='Yes — eligible',B='No — too young',C='No — not a citizen long enough',D='No — must be born a U.S. citizen',E='No — needs 14 years living in the U.S.';
+  var c,opts;
+  if(o==='President'){opts=[A,B,D,E];c=fail==='age'?B:fail==='cit'?(born?E:D):A;}
+  else{opts=[A,B,C,'No — must be born a U.S. citizen'];c=fail==='age'?B:fail==='cit'?C:A;}
+  var rule=o==='House'?'House: 25+, citizen 7 years.':o==='Senate'?'Senate: 30+, citizen 9 years.':'President: 35+, born a U.S. citizen, lived here 14 years.';
+  return [q,c,opts.filter(function(x){return x!==c;}),'Check the rule: '+rule,rule+(c===A?' Every rule checks out.':'')];
+}
+var GEN={articles:genArticle,fed:genPower,amend:genAmend,serve:genServe};
+
+function makeSource(key){
+  var deck=[],n=0;
+  return function(){
+    n++;
+    if(GEN[key]&&(n%2===0||!BANK[key]))return GEN[key]();
+    if(!deck.length)deck=shuffle(BANK[key]);
+    return deck.pop();
+  };
+}
+
+function practice(boxId,key){
+  var box=document.getElementById(boxId),src=makeSource(key),cur,misses,done;
+  function next(){cur=src();misses=0;done=false;render();}
+  function render(){
+    box.innerHTML='';
+    box.appendChild(el('h3',null,'Practice: '+NAMES[key]+' <span class="small">· never runs out · ⭐ for first-try right</span>'));
+    box.appendChild(el('div','q',cur[0]));
+    var opts=el('div','opts'),fb=el('div','fb'),row=el('div','row'),nb=el('button','btn','Next question →');
+    nb.style.display='none';nb.onclick=next;
+    function lock(){Array.prototype.forEach.call(opts.children,function(o){o.disabled=true;});nb.style.display='inline-block';}
+    shuffle([cur[1]].concat(cur[2])).forEach(function(c){
+      var b=el('button','opt');b.textContent=c;
+      b.onclick=function(){
+        if(done)return;
+        if(c===cur[1]){done=true;b.classList.add('right');fb.className='fb show ok';
+          if(misses===0){addStar();fb.innerHTML='✅ Yes! +1 ⭐ — '+cur[4];}else fb.innerHTML='✅ Got it. '+cur[4];lock();}
+        else{misses++;b.classList.add('wrong');b.disabled=true;
+          if(misses===1){fb.className='fb show hint';fb.innerHTML='💡 Hint: '+cur[3];}
+          else{done=true;fb.className='fb show ex';fb.innerHTML='📘 The answer is <b>'+cur[1]+'</b>. '+cur[4];
+            Array.prototype.forEach.call(opts.children,function(o){if(o.textContent===cur[1])o.classList.add('right');});lock();}}
+      };
+      opts.appendChild(b);
+    });
+    box.appendChild(opts);box.appendChild(fb);row.appendChild(nb);box.appendChild(row);
+  }
+  next();
+}
+
+// ---- Articles list ----
+var ARTS=[[1,'Legislative branch — Congress','Makes laws. House + Senate (bicameral). Age rules: House 25, Senate 30. Powers: tax, declare war, and the elastic clause.'],
+[2,'Executive branch — the President','Enforces laws. President must be 35+, born a citizen, lived here 14 years; 4-year term.'],
+[3,'Judicial branch — the courts','Interprets laws. Creates the Supreme Court; judges serve for life.'],
+[4,'The States','States must respect each other\'s laws and records; how new states join.'],
+[5,'Amending','How to change the Constitution: 2/3 of Congress proposes, 3/4 of states ratify.'],
+[6,'Supremacy','The Constitution is the supreme law of the land. It beats state laws.'],
+[7,'Ratification','9 of 13 states had to approve the Constitution.']];
+var al=document.getElementById('artList');
+ARTS.forEach(function(a){var d=el('div','art','<div class="num">'+ROMAN[a[0]]+'</div><div><b>'+a[1]+'</b><div class="more">'+a[2]+'</div></div>');d.onclick=function(){d.classList.toggle('open');};al.appendChild(d);});
+
+// ---- Boss ----
+function boss(){
+  var box=document.getElementById('bossBox');
+  var gates=[{name:'House',total:435,need:290,frac:'2/3',unit:'representatives'},{name:'Senate',total:100,need:67,frac:'2/3',unit:'senators'},{name:'States',total:50,need:38,frac:'3/4',unit:'states'}];
+  var topics=['lower the voting age to 16','give senators 4-year terms','let presidents serve 3 terms','require a balanced budget','set term limits for Congress','let kids vote for school board'];
+  var over=false,votes,stage,firstTry,wins=parseInt(store(SKEY+'_boss')||'0',10)||0;
+  function newRound(){
+    var dieAt=rint(0,3);// 3 = passes all
+    votes=gates.map(function(g,i){
+      if(i<dieAt||dieAt===3)return Math.min(g.total,g.need+rint(0,Math.round(g.total*0.12)));
+      if(i===dieAt)return g.need-rint(1,Math.round(g.total*0.15));
+      return null;});
+    stage=0;over=false;firstTry=true;draw(pick(topics));
+  }
+  var topic;
+  function draw(t){
+    if(t)topic=t;box.innerHTML='';
+    box.appendChild(el('h3',null,'Proposed amendment: <span style="color:#fff">"'+topic+'"</span> <span class="small">· gates cleared: '+wins+'</span>'));
+    gates.forEach(function(g,i){
+      var s=el('div','stage'+(i>stage?' dim':''));
+      var v=votes[i];
+      s.innerHTML='<b>Gate '+(i+1)+' · '+g.name+'</b> — needs '+g.frac+' = <b>'+g.need+'</b> of '+g.total+' '+g.unit;
+      if(i<=stage&&v!==null){
+        var pct=v/g.total*100,need=g.need/g.total*100;
+        s.innerHTML+='<div class="lbl"><span>Yes votes: <b>'+v+'</b></span><span>'+Math.round(pct)+'%</span></div><div class="meter"><i style="width:'+pct+'%;background:'+(i<stage?(v>=g.need?'#1f8a4c':'#c0392b'):'#2f6fb5')+'"></i><b style="left:'+need+'%"></b></div><div class="small">Red line = '+g.need+' needed</div>';
+      }
+      if(i<stage){var ok=votes[i]>=g.need;s.appendChild(el('div','res '+(ok?'ok':'bad'),ok?'✅ Cleared':'❌ Failed — the amendment dies here'));}
+      if(i===stage&&!over){
+        var yn=el('div','yn');var y=el('button','btn','Passes ✓'),n=el('button','btn dark','Fails ✗');
+        var fb=el('div','fb');
+        function ans(sayPass){var ok=votes[i]>=g.need;
+          if(sayPass===ok){if(firstTry)addStar();stage++;if(!ok){finish(false);}else if(stage===3){finish(true);}else draw();}
+          else{firstTry=false;fb.className='fb show hint';fb.innerHTML='💡 Compare '+v+' to the red line at '+g.need+'. '+(v>=g.need?'Reaching '+g.need+' is enough — it doesn\'t need all '+g.total+'.':v+' is short of '+g.need+'.');}}
+        y.onclick=function(){ans(true);};n.onclick=function(){ans(false);};
+        yn.appendChild(y);yn.appendChild(n);s.appendChild(yn);s.appendChild(fb);
+      }
+      box.appendChild(s);
+    });
+  }
+  function finish(passed){
+    over=true;draw();
+    if(passed){wins++;store(SKEY+'_boss',String(wins));}
+    var m=el('div','fb show '+(passed?'ok':'ex'),passed?'🎉 Ratified! It cleared 2/3 of the House, 2/3 of the Senate, and 3/4 of the states. Notice: not one gate needed <b>all</b> the votes.':'💀 Dead. One gate missed its number, so it never becomes part of the Constitution. That\'s why only 27 amendments out of 10,000+ ideas have passed.');
+    box.appendChild(m);var r=el('div','row');var b=el('button','btn','New amendment →');b.onclick=newRound;r.appendChild(b);box.appendChild(r);
+  }
+  newRound();
+}
+
+// ---- Quiz ----
+function quiz(){
+  var box=document.getElementById('quizBox'),qs,i,score,missed;
+  function start(){
+    qs=[pick(BANK.fix),genAmend(),pick(BANK.fix),genArticle(),genPower(),genServe(),pick(BANK.checks),pick(BANK.conv),pick(BANK.articles),pick(BANK.amend)];
+    // avoid duplicate question text
+    var seen={};qs=qs.map(function(q){var t=0;while(seen[q[0]]&&t<10){q=pick(BANK.checks.concat(BANK.serve));t++;}seen[q[0]]=1;return q;});
+    qs=shuffle(qs);i=0;score=0;missed=[];show();
+  }
+  function show(){
+    box.innerHTML='';
+    if(i>=qs.length){
+      box.appendChild(el('div','score',score+' / 10'));
+      box.appendChild(el('p',null,score>=9?'🏆 Test-ready!':score>=7?'💪 Close — review the misses below and go again.':'📚 Hit the Fix-It tab, then try again.'));
+      missed.forEach(function(m){box.appendChild(el('div','fb show ex','<b>'+m[0]+'</b><br>Answer: <b>'+m[1]+'</b>. '+m[4]));});
+      if(score>=8)addStar(3);
+      var r=el('div','row'),b=el('button','btn','New quiz →');b.onclick=start;r.appendChild(b);box.appendChild(r);return;
+    }
+    var cur=qs[i];
+    box.appendChild(el('h3',null,'Question '+(i+1)+' of 10'));
+    box.appendChild(el('div','q',cur[0]));
+    var opts=el('div','opts'),fb=el('div','fb'),r=el('div','row'),nb=el('button','btn',i===9?'See score →':'Next →');nb.style.display='none';nb.onclick=function(){i++;show();};
+    shuffle([cur[1]].concat(cur[2])).forEach(function(c){var b=el('button','opt');b.textContent=c;
+      b.onclick=function(){Array.prototype.forEach.call(opts.children,function(o){o.disabled=true;if(o.textContent===cur[1])o.classList.add('right');});
+        if(c===cur[1]){score++;fb.className='fb show ok';fb.innerHTML='✅ '+cur[4];}else{b.classList.add('wrong');missed.push(cur);fb.className='fb show ex';fb.innerHTML='📘 '+cur[4];}
+        nb.style.display='inline-block';};
+      opts.appendChild(b);});
+    box.appendChild(opts);box.appendChild(fb);r.appendChild(nb);box.appendChild(r);
+  }
+  start();
+}
+
+// ---- Tabs ----
+var TABS=[['fix','🔧 Fix-It'],['articles','📜 Articles'],['serve','🏛️ Who Serves'],['fed','↕ Federalism'],['amend','📝 Amendments'],['checks','⚖️ Checks'],['conv','🎩 Convention'],['boss','👾 Boss'],['quiz','✅ Quiz']];
+var nav=document.getElementById('tabs');
+function go(id){TABS.forEach(function(t){document.getElementById(t[0]).classList.toggle('on',t[0]===id);});
+  Array.prototype.forEach.call(nav.children,function(b){b.classList.toggle('on',b.getAttribute('data-t')===id);});window.scrollTo(0,0);}
+TABS.forEach(function(t){var b=el('button',null,t[1]);b.setAttribute('data-t',t[0]);b.onclick=function(){go(t[0]);};nav.appendChild(b);});
+['fix','articles','serve','fed','amend','checks','conv'].forEach(function(k){practice('pr-'+k,k);});
+boss();quiz();
+document.getElementById('starCount').textContent=stars;
+go('fix');
+document.getElementById('loading').style.display='none';
+document.getElementById('app').style.display='block';
+})();
+</script>
+</body>
+</html>
